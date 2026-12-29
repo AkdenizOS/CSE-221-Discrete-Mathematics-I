@@ -1,0 +1,119 @@
+<header class="lesson-head">
+  <div class="lesson-head__meta">
+    <span class="chip chip--final">Final</span>
+    <span class="src">Lec 8 · Ch. 8 · <a href="https://github.com/AkdenizOS/CSE-221-Discrete-Mathematics-I/blob/main/resources/slides/dm-lec08.pdf" target="_blank" rel="noopener noreferrer">Hoca slaytı (dm-lec08.pdf) ↗</a> · <a href="https://github.com/AkdenizOS/CSE-221-Discrete-Mathematics-I/blob/main/resources/notes/Rook_polynomials_2_idk.pdf" target="_blank" rel="noopener noreferrer">Rook Polynomials ↗</a></span>
+  </div>
+  <h1>Kapsama-Dışlama (PIE), Derangement ve Kale Polinomları</h1>
+  <p class="lead">Yasak koşulların hiçbirinin sağlanmadığı durumları sayma: üst sınırlı tamsayı denklemleri, Euler φ fonksiyonu, düzensizlikler (derangements) ve kale polinomları.</p>
+</header>
+
+<article class="lesson">
+
+<section class="lsec" id="pie-principle" data-min="6">
+  <h2>Kapsama-Dışlama İlkesi (Theorem 8.1)</h2>
+  <p>Bir $S$ evreninde ($|S|=N$) $c_1, c_2, \dots, c_t$ yasak koşulları verilsin. Bu koşulların <strong>hiçbirini sağlamayan</strong> elemanların sayısı $\bar{N} = N(\bar{c}_1\bar{c}_2\cdots\bar{c}_t)$ dönüşümlü toplama ve çıkarmayla hesaplanır:</p>
+  <div class="box box--rule"><span class="box__label">Kural · Principle of Inclusion and Exclusion (PIE)</span>
+    $$\bar{N} = S_0 - S_1 + S_2 - S_3 + \dots + (-1)^t S_t$$
+    <p>Burada $S_0 = N$ tüm durumlar, $S_k = \sum_{1 \le i_1 &lt; \dots &lt; i_k \le t} N(c_{i_1}\cdots c_{i_k})$ ise seçilen $k$ koşulun aynı anda sağlandığı durumların toplamıdır.</p>
+  </div>
+  <div class="box box--intuition"><span class="box__label">Sezgi · Üst Sınırlı Denklemlerde Yasak Koşul Kurma</span>
+    <p>$x_1 + x_2 + x_3 + x_4 = 9$ ve $0 \le x_i \le 3$ gibi bir problemde üst sınır $x_i \le 3$'ü ihlal eden <strong>yasak koşul</strong> $c_i: x_i \ge 4$'tür! $k$ değişkenin sınırı aşması demek toplamdan $4k$ düşüp yıldız-çubuk uygulamak demektir: $\binom{4}{k}\binom{(9-4k)+4-1}{3}$.</p>
+  </div>
+  <div id="pie-stepper"></div>
+  <div data-exam-ref="2023-fall-fin-p1"></div>
+  <div data-exam-ref="2023-fall-fin-p2"></div>
+</section>
+
+<section class="lsec" id="derangements" data-min="5">
+  <h2>Düzensizlikler (Derangements) ve $1/e$ Yaklaşımı</h2>
+  <p>$1, 2, \dots, n$ sayılarının <strong>hiçbir elemanın kendi konumunda kalmadığı</strong> ($\forall i,\; \pi(i) \neq i$) permütasyonlarına <strong>derangement</strong> denir ve sayısı $d_n$ ile gösterilir. $c_i: \pi(i) = i$ yasak koşuluyla PIE uygulanınca:</p>
+  <div class="box box--rule"><span class="box__label">Kural · Derangement Formülü (Grimaldi 8.3)</span>
+    $$d_n = n!\left(1 - \frac{1}{1!} + \frac{1}{2!} - \frac{1}{3!} + \dots + \frac{(-1)^n}{n!}\right) \approx \frac{n!}{e}$$
+    <p>Rastgele seçilen bir permütasyonun derangement olma olasılığı $n \ge 5$ için neredeyse sabit biçimde $\dfrac{d_n}{n!} \approx e^{-1} \approx 0.3679$'dur.</p>
+  </div>
+  <div class="quiz" id="cse221-l5-q1">
+    <p class="quiz__q">5 farklı mektup 5 farklı zarfa rastgele konuyor. Hiçbir mektubun doğru zarfa gitmediği durumların sayısı ($d_5$) kaçtır?</p>
+    <button class="quiz__opt">$24$<span class="why">$24 = 4!$, bu değer bir elemanı sabitlediğinde kalanların permütasyonudur.</span></button>
+    <button class="quiz__opt" data-correct>$44$<span class="why">Doğru: $d_5 = 120(1 - 1 + \frac{1}{2} - \frac{1}{6} + \frac{1}{24} - \frac{1}{120}) = 60 - 20 + 5 - 1 = 44$.</span></button>
+    <button class="quiz__opt">$45$<span class="why">Son terim $(-1)^5 = -1$ olduğundan $60 - 20 + 5 - 1 = 44$ eder.</span></button>
+  </div>
+  <div data-exam-ref="2023-fall-fin-p3"></div>
+</section>
+
+<section class="lsec" id="rook-polynomials" data-min="6">
+  <h2>Kale Polinomları (Rook Polynomials) ve Yasak Konumlar</h2>
+  <p>Bir $B$ tahtasının (satranç tahtasının yasak karelerinden oluşan alt tahta) <strong>kale polinomu</strong>, bu tahtaya birbirini tehdit etmeyen (aynı satır/sütunda bulunmayan) $k$ adet kalenin yerleştirilme sayısını $r_k$ katsayısıyla kodlar:</p>
+  $$R(x, B) = r_0 + r_1 x + r_2 x^2 + \dots + r_m x^m \qquad (r_0 = 1)$$
+  <div class="box box--rule"><span class="box__label">Kural · İki Temel Hesaplama Formülü</span>
+    <ul>
+      <li><strong>Ayrık Tahtalar Çarpımı (Multiplication Formula):</strong> $B$ tahtası ortak satır ve sütun paylaşmayan $B_1$ ve $B_2$ parçalarına ayrılabiliyorsa (satır ve sütunları istediğin gibi yer değiştirebilirsin!):
+      $$R(x, B) = R(x, B_1) \cdot R(x, B_2)$$</li>
+      <li><strong>Kare Açılım Formülü (Expansion Formula):</strong> Tahtadan seçilen bir $s$ karesi için $B_s$ ($s$ silinmiş tahta) ve $B_s^*$ ($s$'nin satırı ve sütunu tamamen silinmiş tahta) olmak üzere:
+      $$R(x, B) = R(x, B_s) + x \cdot R(x, B_s^*)$$</li>
+      <li><strong>Yasak Konumlu Permütasyonlar (PIE + Rook):</strong> $n \times n$ tahtada yasak karelerin oluşturduğu $B$ alt tahtasının kale polinomu $R(x, B) = \sum_{k=0}^n r_k x^k$ ise, hiçbir kalenin yasak karelere gelmediği geçerli $n$-permütasyon sayısı:
+      $$\bar{N} = n! - r_1(n-1)! + r_2(n-2)! - \dots + (-1)^n r_n \cdot 0!$$</li>
+    </ul>
+  </div>
+  <div class="box box--trap"><span class="box__label">Tuzak · Satır/Sütun Değiştirme İzni</span>
+    <p>Kale tehditleri satır ve sütun indekslerinin sırasına bağlı değildir. Dağınık görünen yasak kareleri satır/sütun yer değiştirerek köşegen bloklara (ayrık alt tahtalara) toplarsan büyük bir tahtayı saniyeler içinde iki küçük polinomun çarpımına indirgeyebilirsin!</p>
+  </div>
+  <div class="quiz" id="cse221-l5-q2">
+    <p class="quiz__q">Bir $B$ tahtası, ortak satır ve sütunu olmayan bir $2\times 2$ dolu kare bloğu ($R = 1 + 4x + 2x^2$) ile tek bir kare bloğundan ($R = 1 + x$) oluşuyorsa $R(x, B)$ nedir?</p>
+    <button class="quiz__opt">$1 + 5x + 2x^2$<span class="why">Ayrık tahtaların polinomları toplanmaz, çarpılır!</span></button>
+    <button class="quiz__opt" data-correct>$1 + 5x + 6x^2 + 2x^3$<span class="why">Doğru: $(1 + 4x + 2x^2)(1 + x) = 1 + 5x + 6x^2 + 2x^3$.</span></button>
+    <button class="quiz__opt">$1 + 4x + 2x^2 + x^3$<span class="why">Çarpımda $x \cdot 4x = 4x^2$ terimi $2x^2$ ile toplanarak $6x^2$ olur.</span></button>
+  </div>
+  <div data-exam-ref="2022-fall-fin-p7"></div>
+</section>
+
+</article>
+<script>
+(function(){
+  const N = 600;
+  const primes = [2, 3, 5];
+  // Compute subsets by size k=0..3
+  const terms = [
+    { k: 0, sign: +1, label: "S_0 (Tümü)", items: [{ desc: "1..600", val: 600 }], sum: 600 },
+    { k: 1, sign: -1, label: "S_1 (Tekli katlar)", items: [{ desc: "2|n", val: 300 }, { desc: "3|n", val: 200 }, { desc: "5|n", val: 120 }], sum: 620 },
+    { k: 2, sign: +1, label: "S_2 (İkili kesişimler)", items: [{ desc: "6|n", val: 100 }, { desc: "10|n", val: 60 }, { desc: "15|n", val: 40 }], sum: 200 },
+    { k: 3, sign: -1, label: "S_3 (Üçlü kesişim)", items: [{ desc: "30|n", val: 20 }], sum: 20 }
+  ];
+  let running = 0;
+  const frames = terms.map((t, idx) => {
+    running += t.sign * t.sum;
+    const signStr = t.sign > 0 ? "+" : "-";
+    const detail = t.items.map(it => `${it.desc}: ${it.val}`).join(", ");
+    return {
+      upto: idx + 1,
+      running,
+      caption: idx === 0
+        ? `<strong>Başlangıç ($+S_0$):</strong> Tüm $600$ sayıyı alıyoruz. Mevcut toplam $= 600$.`
+        : idx === 1
+        ? `<strong>Tekli Yasakları Çıkar ($-S_1$):</strong> ${detail} $\\implies -620$ çıkarılır. Dikkat: $600 - 620 = -20$ oldu çünkü ortak katlar ikişer/üçer kez çıkarıldı!`
+        : idx === 2
+        ? `<strong>İkili Kesişimleri Geri Ekle ($+S_2$):</strong> ${detail} $\\implies +200$ eklenir. Mevcut toplam $= -20 + 200 = 180$.`
+        : `<strong>Üçlü Kesişimi Düzelt ($-S_3$):</strong> ${detail} $\\implies -20$ çıkarılır. Kesin sonuç: <strong>$\\varphi(600) = 160$</strong>!`
+    };
+  });
+
+  const el = document.getElementById("pie-stepper");
+  if (el && window.Lab) {
+    Lab.stepper(el, {
+      title: "PIE Adım Adım İzleme: φ(600) = N(c̄₁ c̄₂ c̄₃) (2023 Final P1)",
+      frames,
+      render(f, idx, stage) {
+        let acc = 0;
+        const rows = terms.slice(0, f.upto).map((t, i) => {
+          acc += t.sign * t.sum;
+          const isCur = i === f.upto - 1;
+          const bg = isCur ? (t.sign > 0 ? "var(--ok-bg)" : "var(--bad-bg)") : "transparent";
+          const signTxt = t.sign > 0 ? `+${t.sum}` : `−${t.sum}`;
+          const parts = t.items.map(it => `${it.desc} (${it.val})`).join(" + ");
+          return `<tr style="background:${bg}"><td style="padding:6px 10px;border-bottom:1px solid var(--border);font-weight:700">${t.label}</td><td style="padding:6px 10px;border-bottom:1px solid var(--border)">${parts}</td><td style="padding:6px 10px;border-bottom:1px solid var(--border);font-weight:700">${signTxt}</td><td style="padding:6px 10px;border-bottom:1px solid var(--border);font-weight:700">${acc}</td></tr>`;
+        }).join("");
+        stage.innerHTML = `<div class="table-wrap"><table style="width:100%;border-collapse:collapse;background:var(--paper)"><thead><tr><th style="text-align:left;padding:6px 10px">Terim</th><th style="text-align:left;padding:6px 10px">Bileşenler</th><th style="text-align:left;padding:6px 10px">Katkı</th><th style="text-align:left;padding:6px 10px">Ara Toplam</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+      }
+    });
+  }
+})();
+</script>

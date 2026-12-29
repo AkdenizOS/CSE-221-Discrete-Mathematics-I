@@ -1,0 +1,141 @@
+<header class="lesson-head">
+  <div class="lesson-head__meta">
+    <span class="chip chip--vize">Vize</span>
+    <span class="src">Lec 4 · Ch. 4 · <a href="https://github.com/AkdenizOS/CSE-221-Discrete-Mathematics-I/blob/main/resources/slides/dm-lec04.pdf" target="_blank" rel="noopener noreferrer">Hoca slaytı (dm-lec04.pdf) ↗</a></span>
+  </div>
+  <h1>Matematiksel Tümevarım, Özyineleme ve Tamsayılar (Öklid Algoritması)</h1>
+  <p class="lead">İyi sıralama ilkesi, zayıf ve güçlü tümevarım, madeni para (Frobenius) ispatları, bölünebilirlik, Öklid &amp; Genişletilmiş Öklid Algoritması ve Aritmetiğin Temel Teoremi.</p>
+</header>
+
+<article class="lesson">
+
+<section class="lsec" id="weak-strong-induction" data-min="6">
+  <h2>İyi Sıralama İlkesi, Zayıf ve Güçlü Tümevarım</h2>
+  <p>Pozitif tamsayılar kümesi $\mathbb{Z}^+$ <strong>iyi sıralıdır (Well-Ordering Principle)</strong>: boş olmayan her alt kümesinin bir en küçük elemanı vardır. ($\mathbb{Q}^+$ ve $\mathbb{R}^+$ için bu doğru değildir!) Matematiksel tümevarımın gücü doğrudan bu ilkeden gelir.</p>
+  <div class="box box--rule"><span class="box__label">Kural · İki Tümevarım Kalıbı</span>
+    <ul>
+      <li><strong>Zayıf Tümevarım (Weak Induction):</strong> (1) Taban $S(n_0)$ doğru; (2) $S(k) \implies S(k+1)$ gösterilir. Toplam formülleri, eşitsizlikler ($2^n &lt; n!$) ve Fibonacci özdeşliklerinde kullanılır.</li>
+      <li><strong>Güçlü Tümevarım (Strong Induction):</strong> (1) Gerekli taban durumları $S(n_0), \dots, S(n_0 + d - 1)$ doğru; (2) $n_0 \le m \le k$ olan <em>tüm</em> $m$'ler doğruysa $S(k+1)$ doğrudur. Asal çarpanlara ayırma ve madeni para/pul problemlerinde ($n = ai + bj + ck$) kullanılır.</li>
+    </ul>
+  </div>
+  <div class="box box--example"><span class="box__label">Örnek · Lec 4 Slaytı: $n \ge 14 \implies n = 3i + 8j$</span>
+    <p>En küçük katsayı $3$ olduğundan <strong>3 ardışık taban</strong> yeterlidir: $14 = 3(2)+8(1)$, $15 = 3(5)+8(0)$, $16 = 3(0)+8(2)$. Şimdi $n \ge 17$ için $n - 3 \ge 14$ olduğundan güçlü tümevarım varsayımıyla $n - 3 = 3i + 8j$ yazılabilir; buradan $n = 3(i+1) + 8j$ elde edilir.</p>
+  </div>
+  <div class="quiz" id="cse221-l3-q1">
+    <p class="quiz__q">Hanoi Kuleleri'nde $n$ diski taşımak için özyinelemeli bağıntı $T(n) = 2T(n-1) + 1$, $T(1)=1$ ise tümevarımla kanıtlanan kapalı formül hangisidir?</p>
+    <button class="quiz__opt">$T(n) = n^2$<span class="why">$n=3$ için $T(3)=7 \neq 9$.</span></button>
+    <button class="quiz__opt" data-correct>$T(n) = 2^n - 1$<span class="why">Doğru: Taban $2^1-1=1$; adım $2(2^k-1)+1 = 2^{k+1}-1$.</span></button>
+    <button class="quiz__opt">$T(n) = 2^{n-1} + 1$<span class="why">$n=1$ için $2^0+1=2 \neq 1$.</span></button>
+  </div>
+  <div data-exam-ref="2023-fall-mt-p4"></div>
+</section>
+
+<section class="lsec" id="divisibility-euclid" data-min="7">
+  <h2>Bölünebilirlik ve Genişletilmiş Öklid Algoritması (EEA)</h2>
+  <p>$a, b \in \mathbb{Z}$ ($b &gt; 0$) için $a = qb + r$ ($0 \le r &lt; b$) bölme algoritması benzersiz bölüm $q$ ve kalan $r$ verir. Öklid algoritmasının kalbi şudur: $\gcd(a, b) = \gcd(b, r)$.</p>
+  <div class="box box--rule"><span class="box__label">Kural · Bézout Özdeşliği ve Diophantine Denklemi</span>
+    <p>Her $a, b \in \mathbb{Z}^+$ için $ax + by = \gcd(a, b)$ sağlayan tamsayılar $x, y \in \mathbb{Z}$ vardır ve bunlar <strong>Genişletilmiş Öklid Algoritması (EEA)</strong> ile geri yerine koyma yaparak bulunur. $ax + by = c$ denkleminin tamsayı çözümü $\iff \gcd(a, b) \mid c$.</p>
+  </div>
+  <p>Aşağıda Murat Ak'ın <code>dm-lec04.pdf</code> slaytındaki gerçek sayı çifti $\gcd(1914, 899)$ üzerinde ileri bölme ve geri Bézout yerine koyma adımlarını canlı izleyebilirsin:</p>
+  <div id="eea-stepper"></div>
+</section>
+
+<section class="lsec" id="fta" data-min="5">
+  <h2>Aritmetiğin Temel Teoremi ve $\sqrt{2}$'nin İrrasyonelliği</h2>
+  <div class="box box--rule"><span class="box__label">Kural · Fundamental Theorem of Arithmetic</span>
+    <p>$n \ge 2$ olan her tamsayı, çarpanların sırası dışında <strong>benzersiz (unique)</strong> olarak asal sayıların çarpımı biçiminde yazılır: $n = p_1^{e_1} p_2^{e_2} \cdots p_k^{e_k}$. Ayrıca $a, b \in \mathbb{Z}^+$ için:</p>
+    $$\gcd(a, b) \cdot \operatorname{lcm}(a, b) = a \cdot b$$
+  </div>
+  <div class="box box--trap"><span class="box__label">Tuzak · $p \mid ab \implies p \mid a \lor p \mid b$ Yalnızca Asal $p$ İçin!</span>
+    <p>Bileşik sayılarda bu özellik bozulur: $6 \mid (2 \cdot 3)$ ama $6 \nmid 2$ ve $6 \nmid 3$. Buna karşın $\gcd(c, a) = 1$ ve $c \mid ab$ ise $c \mid b$ her zaman doğrudur (Öklid Lemması'nın genellemesi).</p>
+  </div>
+  <div class="quiz" id="cse221-l3-q2">
+    <p class="quiz__q">$\gcd(1914, 899) = 29$ olduğuna göre $1914x + 899y = 50$ lineer Diophantine denkleminin tamsayı çözümü var mıdır?</p>
+    <button class="quiz__opt">Evet, çünkü $1914$ ve $899$ büyük sayılardır.<span class="why">Büyüklük önemli değil; sol taraf her tamsayı $(x,y)$ için $29$'un katıdır.</span></button>
+    <button class="quiz__opt" data-correct>Hayır, çünkü $\gcd(1914, 899) = 29$ sayısı $50$'yi bölmez ($29 \nmid 50$).<span class="why">Doğru: Sol taraf her zaman $29$'un katı olacağından $50$'ye eşit olamaz.</span></button>
+    <button class="quiz__opt">Yalnızca $x, y &gt; 0$ ise vardır.<span class="why">Negatif tamsayılara izin verilse bile $29 \nmid 50$ olduğu için hiçbir tamsayı çözüm yoktur.</span></button>
+  </div>
+  <div data-exam-ref="2024-fall-mt-p4"></div>
+</section>
+
+</article>
+<script>
+(function(){
+  const A = 1914, B = 899;
+  const divs = [];
+  let r0 = A, r1 = B;
+  while (r1 !== 0) {
+    const q = Math.floor(r0 / r1);
+    const r2 = r0 - q * r1;
+    divs.push({ a: r0, b: r1, q, r: r2 });
+    r0 = r1; r1 = r2;
+  }
+  const g = r0;
+  const frames = [];
+  divs.forEach((d, idx) => {
+    frames.push({
+      phase: "forward",
+      upto: idx + 1,
+      caption: d.r === 0
+        ? `<strong>İleri Adım ${idx + 1}:</strong> $${d.a} = ${d.q} \\cdot ${d.b} + 0$. Kalan $0$ oldu! Son sıfır olmayan kalan <strong>$\\gcd(${A},${B}) = ${g}$</strong>.`
+        : `<strong>İleri Adım ${idx + 1}:</strong> $${d.a} = ${d.q} \\cdot ${d.b} + ${d.r}$ $\\implies$ sonraki çift $(${d.b}, ${d.r})$.`
+    });
+  });
+  // Backward substitution computed algorithmically
+  const nonZero = divs.filter(d => d.r !== 0);
+  // Start from last nonzero equation: g = a_last - q_last * b_last
+  let expr = { c1: 1, v1: nonZero[nonZero.length - 1].a, c2: -nonZero[nonZero.length - 1].q, v2: nonZero[nonZero.length - 1].b };
+  const backSteps = [];
+  backSteps.push({
+    eq: `${g} = (${expr.c1})\\cdot ${expr.v1} + (${expr.c2})\\cdot ${expr.v2}`,
+    note: `Son sıfır olmayan denklemden kalan $${g}$ yalnız bırakılır.`
+  });
+  for (let k = nonZero.length - 2; k >= 0; k--) {
+    const d = nonZero[k]; // d.r = d.a - d.q * d.b
+    // Replace v2 (which equals d.r) with (d.a - d.q * d.b)
+    // c1*v1 + c2*(d.a - d.q*d.b) = c2*d.a + (c1 - c2*d.q)*d.b  (since v1 == d.b)
+    const nextC1 = expr.c2;
+    const nextC2 = expr.c1 - expr.c2 * d.q;
+    const oldR = d.r;
+    expr = { c1: nextC1, v1: d.a, c2: nextC2, v2: d.b };
+    backSteps.push({
+      eq: `${g} = (${expr.c1})\\cdot ${expr.v1} + (${expr.c2})\\cdot ${expr.v2}`,
+      note: `$${oldR} = ${d.a} - ${d.q}\\cdot ${d.b}$ ifadesi yerine konup terimler toplanır.`
+    });
+  }
+  backSteps.forEach((bs, idx) => {
+    frames.push({
+      phase: "backward",
+      upto: divs.length,
+      backUpto: idx + 1,
+      caption: `<strong>Geri Yerine Koyma ${idx + 1}:</strong> ${bs.note} Elde edilen: $${bs.eq}$.`
+    });
+  });
+
+  const el = document.getElementById("eea-stepper");
+  if (el && window.Lab) {
+    Lab.stepper(el, {
+      title: "Genişletilmiş Öklid Algoritması (EEA): gcd(1914, 899)",
+      frames,
+      render(f, idx, stage) {
+        const fwdRows = divs.slice(0, f.upto).map((d, i) => {
+          const hl = f.phase === "forward" && i === f.upto - 1;
+          const bg = hl ? "var(--info-bg)" : "transparent";
+          const rBadge = d.r === g ? `style="color:var(--ok);font-weight:700"` : "";
+          return `<tr style="background:${bg}"><td style="padding:5px 10px;border-bottom:1px solid var(--border)">${i + 1}</td><td style="padding:5px 10px;border-bottom:1px solid var(--border)">$${d.a} = ${d.q}\\cdot ${d.b} + ${d.r}$</td><td style="padding:5px 10px;border-bottom:1px solid var(--border)" ${rBadge}>$r = ${d.r}$</td></tr>`;
+        }).join("");
+        let html = `<div class="table-wrap"><table style="width:100%;border-collapse:collapse;background:var(--paper)"><thead><tr><th style="text-align:left;padding:5px 10px">#</th><th style="text-align:left;padding:5px 10px">Bölme Adımı</th><th style="text-align:left;padding:5px 10px">Kalan</th></tr></thead><tbody>${fwdRows}</tbody></table></div>`;
+        if (f.phase === "backward") {
+          const bLines = backSteps.slice(0, f.backUpto).map((b, i) => {
+            const isCur = i === f.backUpto - 1;
+            const bg = isCur ? "var(--ok-bg)" : "var(--stone-050)";
+            return `<div style="padding:7px 10px;margin-top:6px;border-radius:6px;background:${bg};border:1px solid var(--border)">$${b.eq}$</div>`;
+          }).join("");
+          html += `<div style="margin-top:10px;font-size:.9rem"><strong>Bézout Geri Yerine Koyma:</strong>${bLines}</div>`;
+        }
+        stage.innerHTML = html;
+      }
+    });
+  }
+})();
+</script>

@@ -1,0 +1,130 @@
+<header class="lesson-head">
+  <div class="lesson-head__meta">
+    <span class="chip chip--vize">Vize</span>
+    <span class="src">Lec 5 · Ch. 5 &amp; 7 · <a href="https://github.com/AkdenizOS/CSE-221-Discrete-Mathematics-I/blob/main/resources/slides/dm-lec05.pdf" target="_blank" rel="noopener noreferrer">Hoca slaytı (dm-lec05.pdf) ↗</a></span>
+  </div>
+  <h1>Bağıntılar, Fonksiyonlar ve Güvercin Yuvası İlkesi</h1>
+  <p class="lead">Bağıntı ve fonksiyon sayımı, birebir/örten eşlemeler, kısmi sıralama ve Hasse diyagramları, denklik bağıntıları ve sınavların vazgeçilmezi Güvercin Yuvası İlkesi.</p>
+</header>
+
+<article class="lesson">
+
+<section class="lsec" id="counting-functions" data-min="5">
+  <h2>Bağıntı ve Fonksiyon Sayımı ($|A|=m,\; |B|=n$)</h2>
+  <p>$A$'dan $B$'ye bir <strong>bağıntı (relation)</strong> $A \times B$'nin herhangi bir alt kümesidir. Bir <strong>fonksiyon (function)</strong> $f: A \to B$ ise $A$'daki her elemanı $B$'de <em>tam olarak bir</em> elemana eşleyen özel bir bağıntıdır.</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Yapı ($|A|=m,\; |B|=n$)</th><th>Koşul</th><th>Toplam Sayı</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Bağıntı</strong> ($R \subseteq A \times B$)</td><td>Herhangi bir alt küme</td><td>$2^{mn}$</td></tr>
+      <tr><td><strong>Fonksiyon</strong> ($f: A \to B$)</td><td>Her $a \in A$ için tek görüntü</td><td>$n^m$</td></tr>
+      <tr><td><strong>Birebir (Injection)</strong></td><td>$m \le n$</td><td>$P(n, m) = \dfrac{n!}{(n-m)!}$</td></tr>
+      <tr><td><strong>Örten (Surjection)</strong></td><td>$m \ge n$</td><td>$\displaystyle\sum_{k=0}^{n} (-1)^k \binom{n}{k}(n-k)^m = n!\,S(m,n)$</td></tr>
+      <tr><td><strong>Birebir ve Örten (Bijection)</strong></td><td>$m = n$</td><td>$n!$</td></tr>
+    </tbody>
+  </table></div>
+  <div class="box box--trap"><span class="box__label">Tuzak · $n^m$ mi $m^n$ mi?</span>
+    <p>Her zaman <strong>tanım kümesinin her elemanı için kaç seçenek var?</strong> diye sor: $A$'da $m$ eleman var, her biri için $B$'den $n$ seçenek var $\implies \underbrace{n \cdot n \cdots n}_{m \text{ kez}} = |B|^{|A|} = n^m$. Tersini yazmak en sık yapılan sınav hatasıdır.</p>
+  </div>
+</section>
+
+<section class="lsec" id="special-relations" data-min="5">
+  <h2>Özel Bağıntılar: Kısmi Sıralama, Hasse Diyagramı ve Denklik</h2>
+  <p>Bir $A$ kümesi üzerindeki $R \subseteq A \times A$ bağıntısının dört temel özelliği vardır:</p>
+  <ul>
+    <li><strong>Yansıyan (Reflexive):</strong> $\forall x \in A,\; (x,x) \in R$</li>
+    <li><strong>Simetrik (Symmetric):</strong> $(x,y) \in R \implies (y,x) \in R$</li>
+    <li><strong>Ters Simetrik (Antisymmetric):</strong> $(x,y) \in R \land (y,x) \in R \implies x = y$</li>
+    <li><strong>Geçişli (Transitive):</strong> $(x,y) \in R \land (y,z) \in R \implies (x,z) \in R$</li>
+  </ul>
+  <div class="box box--rule"><span class="box__label">Kural · İki Büyük Bağıntı Ailesi</span>
+    <ul>
+      <li><strong>Kısmi Sıralama (Partial Order / POSET):</strong> Yansıyan + <em>Ters Simetrik</em> + Geçişli (örn. $\le$, bölünebilirlik $a \mid b$, alt küme $\subseteq$). <strong>Hasse diyagramı</strong> öz-döngüleri (reflexive) ve geçişlilikle gelen kısayol oklarını silip yalnızca doğrudan kapsama kenarlarını yukarı yönlü çizer.</li>
+      <li><strong>Denklik Bağıntısı (Equivalence Relation):</strong> Yansıyan + <em>Simetrik</em> + Geçişli (örn. $a \equiv b \pmod m$). Kümeyi birbirinden ayrık <strong>denklik sınıflarına (partition)</strong> böler.</li>
+    </ul>
+  </div>
+  <div class="quiz" id="cse221-l4-q1">
+    <p class="quiz__q">$A = \{1, 2, 3, 4, 6, 12\}$ kümesi üzerinde bölünebilirlik ($a \mid b$) bağıntısının Hasse diyagramında $2$'den doğrudan yukarı hangi elemanlara kenar çizilir?</p>
+    <button class="quiz__opt">$4, 6$ ve $12$<span class="why">$2 \mid 4 \mid 12$ ve $2 \mid 6 \mid 12$ geçişli olduğu için $2 \to 12$ kenarı Hasse diyagramından silinir!</span></button>
+    <button class="quiz__opt" data-correct>Yalnızca $4$ ve $6$<span class="why">Doğru: $2$ ile $4$ veya $6$ arasında başka bölen yoktur; $12$ ise geçişlilikle elde edildiğinden doğrudan kenar çizilmez.</span></button>
+    <button class="quiz__opt">Yalnızca $1$ ve $4$<span class="why">$1 \mid 2$ olduğu için $1$, $2$'nin altındadır; $2 \mid 6$ kenarı da eksiktir.</span></button>
+  </div>
+</section>
+
+<section class="lsec" id="pigeonhole" data-min="6">
+  <h2>Güvercin Yuvası İlkesi (Pigeonhole Principle)</h2>
+  <p>Akdeniz CSE 221 vize sınavlarının son sorusu (P5) neredeyse her yıl Güvercin Yuvası İlkesi'nden gelir ve hoca açıkça şunu ister: <em>"Define your pigeons and pigeonholes clearly."</em></p>
+  <div class="box box--rule"><span class="box__label">Kural · Temel ve Genelleştirilmiş Güvercin Yuvası</span>
+    <ul>
+      <li><strong>Temel biçim:</strong> $m$ güvercin $n$ yuvaya yerleştiriliyor ve $m &gt; n$ ise, en az bir yuvada <strong>en az $2$ güvercin</strong> vardır.</li>
+      <li><strong>Genelleştirilmiş biçim:</strong> $m$ güvercin $n$ yuvaya yerleştirildiğinde en az bir yuvada en az $\lceil m / n \rceil$ güvercin vardır.</li>
+      <li><strong>Eşitsiz hedefler (2020 Vize P5b):</strong> $t$ yuvanın hedefleri $a_1, \dots, a_t$ ise $a_1 + \dots + a_t - t + 1$ güvercin konduğunda en az bir $i$. yuva $a_i$ hedefine ulaşır.</li>
+    </ul>
+  </div>
+  <div class="box box--intuition"><span class="box__label">Sezgi · Sınavda En Sık Çıkan 4 Yuva Tasarımı</span>
+    <ol>
+      <li><strong>Parite vektörleri (3B orta nokta):</strong> $(x \bmod 2, y \bmod 2, z \bmod 2) \implies 2^3 = 8$ yuva; $9$ nokta çakışma garantiler.</li>
+      <li><strong>Mod $k$ kalanları ($0/5$ rakamlı katlar):</strong> $5, 55, 555, \dots$ sayılarından $k+1$ tanesi mod $k$ kalanına göre $k$ yuvaya düşer; iki sayının farkı $55\dots500\dots0$ olup $k$'ye tam bölünür!</li>
+      <li><strong>Derece/El sıkışma yuvaları:</strong> $N$ kişide $0$ ve $N-1$ aynı anda olamayacağından en fazla $N-1$ yuva vardır.</li>
+      <li><strong>Alt dizgi pencereleri:</strong> $n$ uzunluğundaki ikili dizgide $n - L + 1$ adet $L$-bitlik pencere (güvercin) ve $2^L$ olası dizgi (yuva) vardır.</li>
+    </ol>
+  </div>
+  <div id="php-stepper"></div>
+  <div class="quiz" id="cse221-l4-q2">
+    <p class="quiz__q">Bir kutuda $1$'den $20$'ye kadar numaralı $20$ kart vardır. Toplamları $21$ eden en az bir kart çiftinin seçilmesini kesin garanti etmek için en az kaç kart çekilmelidir?</p>
+    <button class="quiz__opt">$10$<span class="why">$\{1, 2, \dots, 10\}$ çekersen hiçbir çiftin toplamı $21$ etmez (en büyük toplam $9+10=19$).</span></button>
+    <button class="quiz__opt" data-correct>$11$<span class="why">Doğru: Toplamları $21$ eden $10$ ayrık çift yuvası vardır: $\{1,20\}, \{2,19\}, \dots, \{10,11\}$. $11 &gt; 10$ olduğundan en az bir çiftin iki kartı da çekilir.</span></button>
+    <button class="quiz__opt">$12$<span class="why">$11$ kart zaten garantiler; en küçük sayı $11$'dir.</span></button>
+  </div>
+  <div data-exam-ref="2023-fall-mt-p5"></div>
+  <div data-exam-ref="2022-fall-mt-p5"></div>
+</section>
+
+</article>
+<script>
+(function(){
+  const pts = [
+    [0,0,0],[1,0,0],[0,1,0],[0,0,1],
+    [1,1,0],[1,0,1],[0,1,1],[1,1,1],
+    [4,6,8] // 9th point: parity (0,0,0) -> collides with [0,0,0]!
+  ];
+  const holes = ["(Ç,Ç,Ç)","(T,Ç,Ç)","(Ç,T,Ç)","(Ç,Ç,T)","(T,T,Ç)","(T,Ç,T)","(Ç,T,T)","(T,T,T)"];
+  const holeOf = ([x,y,z]) => (x&1) + 2*(y&1) + 4*(z&1);
+  // Map hole index matching labels order:
+  const parityKey = ([x,y,z]) => `(${x%2?"T":"Ç"},${y%2?"T":"Ç"},${z%2?"T":"Ç"})`;
+  const frames = pts.map((p, idx) => {
+    const placed = pts.slice(0, idx + 1);
+    const pk = parityKey(p);
+    const collision = idx === 8;
+    return {
+      placed,
+      cur: p,
+      pk,
+      collision,
+      caption: collision
+        ? `<strong>9. Nokta $(4,6,8)$ → Yuva <code>(Ç,Ç,Ç)</code> ÇAKIŞTI!</strong> $(0,0,0)$ ile aynı yuvada $\\implies$ orta nokta $(2, 3, 4) \\in \\mathbb{Z}^3$ kesin tamsayı!`
+        : `<strong>${idx + 1}. Nokta $(${p.join(",")})$:</strong> Parite üçlüsü <code>${pk}</code> yuvasına yerleştirildi (${idx + 1}/8 yuva dolu).`
+    };
+  });
+  const el = document.getElementById("php-stepper");
+  if (el && window.Lab) {
+    Lab.stepper(el, {
+      title: "3B Orta Nokta Problemi: 9 Güvercin, 8 Parite Yuvası (2023 Vize P5b)",
+      frames,
+      render(f, idx, stage) {
+        const buckets = {};
+        holes.forEach(h => { buckets[h] = []; });
+        f.placed.forEach(p => { buckets[parityKey(p)].push(`(${p.join(",")})`); });
+        const cards = holes.map(h => {
+          const items = buckets[h];
+          const hit = items.length >= 2;
+          const active = h === f.pk;
+          const bg = hit ? "var(--bad-bg)" : active ? "var(--info-bg)" : "var(--paper)";
+          const bd = hit ? "var(--bad)" : active ? "var(--blue-600)" : "var(--border)";
+          return `<div style="padding:8px;border:2px solid ${bd};border-radius:8px;background:${bg};font-size:.84rem"><div style="font-weight:700;color:var(--fg)">${h}</div><div style="margin-top:4px;min-height:22px;color:var(--fg-subtle)">${items.length ? items.join("<br>") : "<em>boş</em>"}</div></div>`;
+        }).join("");
+        stage.innerHTML = `<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px">${cards}</div>`;
+      }
+    });
+  }
+})();
+</script>

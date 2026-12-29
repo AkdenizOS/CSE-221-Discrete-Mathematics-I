@@ -1,0 +1,110 @@
+<header class="lesson-head">
+  <div class="lesson-head__meta">
+    <span class="chip chip--vize">Vize</span>
+    <span class="src">Lec 2 · Ch. 2 · <a href="https://github.com/AkdenizOS/CSE-221-Discrete-Mathematics-I/blob/main/resources/slides/dm-lec02.pdf" target="_blank" rel="noopener noreferrer">Hoca slaytı (dm-lec02.pdf) ↗</a> · <a href="https://github.com/AkdenizOS/CSE-221-Discrete-Mathematics-I/blob/main/resources/notes/Laws-Rules.pdf" target="_blank" rel="noopener noreferrer">Laws-Rules.pdf ↗</a></span>
+  </div>
+  <h1>Önermeler Mantığı, Çıkarım Kuralları ve Niceleyiciler</h1>
+  <p class="lead">Bağlaçlar, mantıksal denklik yasaları, çıkarım kurallarıyla adım adım geçerlilik ispatı, karşı örnek üretme ve evrensel/varlıksal niceleyiciler.</p>
+</header>
+
+<article class="lesson">
+
+<section class="lsec" id="connectives-equivalence" data-min="5">
+  <h2>Bağlaçlar ve Temel Mantıksal Denklikler</h2>
+  <p>Bir <strong>önerme (proposition/statement)</strong> kesin olarak Doğru ($1$) ya da Yanlış ($0$) değeri alan bildirim cümlesidir. Emirlere ve ünlemlere doğruluk değeri atanamaz.</p>
+  <div class="box box--rule"><span class="box__label">Kural · Sınavda En Çok Kullanılan Denklikler (Laws-Rules)</span>
+    <ul>
+      <li><strong>Koşullu önerme açılımı:</strong> $p \to q \iff \neg p \lor q$</li>
+      <li><strong>Karşıt ters (Contrapositive):</strong> $p \to q \iff \neg q \to \neg p$</li>
+      <li><strong>De Morgan Yasaları:</strong> $\neg(p \lor q) \iff \neg p \land \neg q$ ve $\neg(p \land q) \iff \neg p \lor \neg q$</li>
+      <li><strong>Soğurma (Absorption):</strong> $p \lor (p \land q) \iff p$ ve $p \land (p \lor q) \iff p$</li>
+    </ul>
+  </div>
+  <div class="box box--trap"><span class="box__label">Tuzak · Koşullu Önermenin Doğruluk Değeri</span>
+    <p>$p \to q$ önermesi <strong>yalnızca</strong> $p=1$ ve $q=0$ iken yanlıştır ($1 \to 0 \equiv 0$). Hipotez $p$ yanlışsa ($0 \to 0$ veya $0 \to 1$), koşullu önerme <em>vacuously true</em> (boşluktan doğru) kabul edilir.</p>
+  </div>
+</section>
+
+<section class="lsec" id="rules-of-inference" data-min="6">
+  <h2>Çıkarım Kuralları (Rules of Inference) ve Geçersizlik</h2>
+  <p>Bir <strong>argüman</strong> $p_1, p_2, \dots, p_k$ öncüllerinden (premises) $q$ sonucunu (conclusion) çıkarır. Argümanın <strong>geçerli (valid)</strong> olması, $(p_1 \land p_2 \land \dots \land p_k) \to q$ bileşik önermesinin <strong>totoloji</strong> ($T_0$) olması demektir.</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Kural Adı</th><th>Öncüller</th><th>Sonuç</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Modus Ponens</strong> (Detachment)</td><td>$p,\; p \to q$</td><td>$\therefore q$</td></tr>
+      <tr><td><strong>Modus Tollens</strong></td><td>$p \to q,\; \neg q$</td><td>$\therefore \neg p$</td></tr>
+      <tr><td><strong>Law of Syllogism</strong></td><td>$p \to q,\; q \to r$</td><td>$\therefore p \to r$</td></tr>
+      <tr><td><strong>Disjunctive Syllogism</strong></td><td>$p \lor q,\; \neg p$</td><td>$\therefore q$</td></tr>
+      <tr><td><strong>Conjunctive Simplification</strong></td><td>$p \land q$</td><td>$\therefore p$</td></tr>
+      <tr><td><strong>Rule of Conjunction</strong></td><td>$p,\; q$</td><td>$\therefore p \land q$</td></tr>
+      <tr><td><strong>Rule of Contradiction</strong></td><td>$\neg p \to F_0$</td><td>$\therefore p$</td></tr>
+    </tbody>
+  </table></div>
+  <div class="box box--intuition"><span class="box__label">Sezgi · Karşı Örnek (Counterexample) Nasıl Bulunur?</span>
+    <p>Bir argümanın <strong>geçersiz</strong> olduğunu göstermek için tüm öncülleri <strong>Doğru (1)</strong> ama sonucu <strong>Yanlış (0)</strong> yapan <em>tek bir</em> doğruluk ataması bulman yeterlidir. Her zaman <strong>sonucu $0$ yapmaya zorlayarak</strong> geriye doğru çöz!</p>
+  </div>
+  <div class="quiz" id="cse221-l2-q1">
+    <p class="quiz__q">Öncüller $p \to q$ ve $\neg q$ verildiğinde $\therefore \neg p$ sonucunu hangi çıkarım kuralı verir?</p>
+    <button class="quiz__opt">Modus Ponens<span class="why">Modus Ponens $p$ ve $p \to q$ öncüllerinden $q$'ya gider.</span></button>
+    <button class="quiz__opt" data-correct>Modus Tollens<span class="why">Doğru: $p \to q$ ve $\neg q$ öncüllerinden karşıt ters yardımıyla $\neg p$ çıkarılır.</span></button>
+    <button class="quiz__opt">Disjunctive Syllogism<span class="why">Disjunctive Syllogism $p \lor q$ ve $\neg p$ öncüllerinden $q$'yu çıkarır.</span></button>
+  </div>
+  <div data-exam-ref="2021-fall-mt-p3"></div>
+</section>
+
+<section class="lsec" id="quantifiers" data-min="6">
+  <h2>Niceleyiciler (Quantifiers) ve Adım Adım İspat</h2>
+  <p>Açık önermeler ($p(x)$) değişken içerir; <strong>evrensel niceleyici</strong> $\forall x\,p(x)$ ("her $x$ için") ve <strong>varlıksal niceleyici</strong> $\exists x\,p(x)$ ("en az bir $x$ vardır ki") ile önermeye dönüşür. Olumsuzlama kuralları:</p>
+  $$\neg[\forall x\,p(x)] \iff \exists x\,\neg p(x), \qquad \neg[\exists x\,p(x)] \iff \forall x\,\neg p(x)$$
+  <div class="box box--trap"><span class="box__label">Tuzak · Özelleme Sırası (Existential Önce Gelir!)</span>
+    <p>İspatta hem $\exists x$ hem $\forall x$ öncülü varsa, <strong>önce Existential Specification ($\exists x \Rightarrow p(c)$)</strong> uygulayıp belirli $c$ elemanını sabitle, ardından Universal Specification ($\forall x \Rightarrow q(c)$) ile aynı $c$ için evrensel kuralı kullan! Ayrıca $\exists$'den gelen belirli $c$ için <em>Universal Generalization ($\forall x$)</em> asla uygulanamaz; yalnızca <em>Existential Generalization ($\exists x$)</em> uygulanabilir.</p>
+  </div>
+  <div id="proof-stepper"></div>
+  <div class="quiz" id="cse221-l2-q2">
+    <p class="quiz__q">"Her öğrencinin en az bir yüksek not aldığı ders vardır" cümlesinin sembolik biçimi $\forall x\,\exists y\,H(x,y)$ ise, bunun değili (negation) hangisidir?</p>
+    <button class="quiz__opt">$\forall x\,\exists y\,\neg H(x,y)$<span class="why">Değil içeri girerken her iki niceleyiciyi de çevirir ($\forall \leftrightarrow \exists$).</span></button>
+    <button class="quiz__opt" data-correct>$\exists x\,\forall y\,\neg H(x,y)$<span class="why">Doğru: "Hiçbir dersten yüksek not almayan en az bir öğrenci vardır."</span></button>
+    <button class="quiz__opt">$\exists x\,\exists y\,\neg H(x,y)$<span class="why">İkinci niceleyici $\exists y$ değillendiğinde $\forall y$ olur.</span></button>
+  </div>
+  <div data-exam-ref="2022-fall-mt-p3"></div>
+</section>
+
+</article>
+<script>
+(function(){
+  const steps = [
+    { line: "1. $\\forall x\\,[p(x) \\to q(x)]$", reason: "Premise", used: [], note: "Evrensel koşullu öncülü yaz." },
+    { line: "2. $\\exists x\\,[r(x)]$", reason: "Premise", used: [], note: "Varlıksal öncülü yaz." },
+    { line: "3. $\\forall x\\,[r(x) \\to \\neg q(x)]$", reason: "Premise", used: [], note: "Üçüncü öncülü yaz." },
+    { line: "4. $r(c)$", reason: "Existential Specification (S2)", used: [1], note: "ÖNCE varlıksal özelleme ile belirli bir $c$ elemanı seç!" },
+    { line: "5. $r(c) \\to \\neg q(c)$", reason: "Universal Specification (S3)", used: [2], note: "Evrensel öncül her eleman için doğru olduğundan aynı $c$ için de doğrudur." },
+    { line: "6. $p(c) \\to q(c)$", reason: "Universal Specification (S1)", used: [0], note: "İlk evrensel öncülü de aynı $c$'ye uygula." },
+    { line: "7. $\\neg q(c)$", reason: "Modus Ponens (S4, S5)", used: [3, 4], note: "$r(c)$ ve $r(c) \\to \\neg q(c)$ satırlarından $\\neg q(c)$ çıkar." },
+    { line: "8. $\\neg p(c)$", reason: "Modus Tollens (S6, S7)", used: [5, 6], note: "$p(c) \\to q(c)$ ve $\\neg q(c)$ satırlarından $\\neg p(c)$ çıkar." },
+    { line: "9. $\\exists x\\,[\\neg p(x)]$", reason: "Existential Generalization (S8)", used: [7], note: "$c$ belirli bir eleman olduğu için yalnızca $\\exists x$ ile genellenir. İspat tamamlandı!" }
+  ];
+  const frames = steps.map((s, idx) => ({
+    count: idx + 1,
+    active: idx,
+    used: s.used,
+    caption: `<strong>Adım ${idx + 1}:</strong> ${s.note}`
+  }));
+  const el = document.getElementById("proof-stepper");
+  if (el && window.Lab) {
+    Lab.stepper(el, {
+      title: "Fall 2024 Vize P3 — Niceleyici İspatının Adım Adım İnşası",
+      frames,
+      render(f, idx, stage) {
+        const rows = steps.slice(0, f.count).map((st, i) => {
+          const isCur = i === f.active;
+          const isUsed = f.used.includes(i);
+          const bg = isCur ? "var(--ok-bg)" : isUsed ? "var(--info-bg)" : "transparent";
+          const weight = isCur ? "700" : "400";
+          return `<tr style="background:${bg};font-weight:${weight}"><td style="padding:6px 10px;border-bottom:1px solid var(--border)">${st.line}</td><td style="padding:6px 10px;border-bottom:1px solid var(--border);color:var(--fg-subtle)">${st.reason}</td></tr>`;
+        }).join("");
+        stage.innerHTML = `<div class="table-wrap"><table style="width:100%;border-collapse:collapse;background:var(--paper)"><thead><tr><th style="text-align:left;padding:6px 10px">Adım (Step)</th><th style="text-align:left;padding:6px 10px">Gerekçe (Reason)</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+      }
+    });
+  }
+})();
+</script>

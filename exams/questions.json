@@ -1,0 +1,887 @@
+{
+ "$schema": "https://raw.githubusercontent.com/AkdenizOS/.github/main/schemas/questions.schema.json",
+ "version": 2,
+ "groups": [
+  {
+   "id": "cikmis-vize",
+   "title": "Çıkmış Vize Soruları (2020–2024)",
+   "note": "Akdeniz Üniversitesi CSE 221 (Dr. Öğr. Üyesi Murat Ak) vize kâğıtlarından doğrulanmış çözümlü sorular",
+   "exam": "vize",
+   "primary": true
+  },
+  {
+   "id": "cikmis-final",
+   "title": "Çıkmış Final ve Bütünleme Soruları (2020–2023)",
+   "note": "Akdeniz Üniversitesi CSE 221 final ve bütünleme sınav kâğıtlarından doğrulanmış çözümlü sorular",
+   "exam": "final",
+   "primary": true
+  },
+  {
+   "id": "alistirma",
+   "title": "Kavram Kontrol Alıştırmaları",
+   "note": "CSE 221 slaytları ve Grimaldi 5e temel alınarak hazırlanmış çoktan seçmeli kavram kontrol soruları",
+   "exam": "practice"
+  }
+ ],
+ "topics": [
+  {
+   "id": "counting-basics",
+   "title": "1 · Sayma Temelleri ve Catalan",
+   "category": "Vize",
+   "lesson": "counting-basics"
+  },
+  {
+   "id": "logic-and-quantifiers",
+   "title": "2 · Mantık, Çıkarım ve Niceleyiciler",
+   "category": "Vize",
+   "lesson": "logic-and-quantifiers"
+  },
+  {
+   "id": "induction-and-integers",
+   "title": "3 · Tümevarım ve Öklid Algoritması",
+   "category": "Vize",
+   "lesson": "induction-and-integers"
+  },
+  {
+   "id": "relations-functions-pigeonhole",
+   "title": "4 · Bağıntılar, Fonksiyonlar ve Güvercin Yuvası",
+   "category": "Vize",
+   "lesson": "relations-functions-pigeonhole"
+  },
+  {
+   "id": "inclusion-exclusion",
+   "title": "5 · Kapsama-Dışlama, Derangement ve Kale Polinomları",
+   "category": "Final",
+   "lesson": "inclusion-exclusion"
+  },
+  {
+   "id": "generating-functions",
+   "title": "6 · Üreten Fonksiyonlar ve Özyineleme",
+   "category": "Final",
+   "lesson": "generating-functions"
+  },
+  {
+   "id": "graph-theory-basics",
+   "title": "7 · Çizge Kuramı Temelleri ve Topolojik Sıralama",
+   "category": "Final",
+   "lesson": "graph-theory-basics"
+  },
+  {
+   "id": "trees-shortest-paths-flows",
+   "title": "8 · Ağaçlar, MST, Dijkstra ve Akış Ağları",
+   "category": "Final",
+   "lesson": "trees-shortest-paths-flows"
+  }
+ ],
+ "papers": [
+  {
+   "id": "2024-fall-midterm",
+   "title": "2024 Güz Vize (Çözümlü)",
+   "term": "2024-2025 Fall",
+   "exam": "vize",
+   "file": "exams/archive/midterm/2024-dm-mt-sol.pdf",
+   "solutionFile": "exams/archive/midterm/mid-sol.pdf",
+   "note": "15/11/2024 · DNA sayma, zar/kurbağa, niceleyici ispatı, Fibonacci/Orh tümevarım, güvercin yuvası"
+  },
+  {
+   "id": "2023-fall-midterm",
+   "title": "2023 Güz Vize (Çözümlü)",
+   "term": "2023-2024 Fall",
+   "exam": "vize",
+   "file": "exams/archive/midterm/2023G-dm-mt-sol.pdf",
+   "note": "30/11/2023 · Proje atama, artan/azalan basamak & iç içe döngü, niceleyici, tümevarım, 3B orta nokta"
+  },
+  {
+   "id": "2022-fall-midterm",
+   "title": "2022 Güz Vize",
+   "term": "2022-2023 Fall",
+   "exam": "vize",
+   "file": "exams/archive/midterm/2022-dm-mt.pdf",
+   "solutionFile": "exams/archive/midterm/2022-dm-mt.pdf.pdf",
+   "note": "05/11/2022 · DNA + Catalan, 5 basamaklı sayılar, döngü sayma, niceleyici, tümevarım, el sıkışma & 10-bit; ek kopya: 2022-dm-mt.pdf2.pdf ve images/"
+  },
+  {
+   "id": "2021-fall-midterm",
+   "title": "2021 Güz Vize",
+   "term": "2021-2022 Fall",
+   "exam": "vize",
+   "file": "exams/archive/midterm/dm-mt-2021 (103).pdf",
+   "note": "12/11/2021 · Basketbol takımları, tamsayı denklemleri, mantık & karşı örnek, F_{5n} ve 7i+11j, güvercin yuvası"
+  },
+  {
+   "id": "2020-fall-midterm",
+   "title": "2020 Güz Vize",
+   "term": "2020-2021 Fall",
+   "exam": "vize",
+   "file": "exams/archive/midterm/DM-midterm-2020.pdf",
+   "note": "18/12/2020 · Futsal takımları, top paylaşımı (PIE), niceleyici, Fibonacci tümevarım, 3B orta nokta & mumlar"
+  },
+  {
+   "id": "2019-fall-midterm",
+   "title": "2019 Güz Vize (Çözümlü)",
+   "term": "2019-2020 Fall",
+   "exam": "vize",
+   "file": "exams/archive/midterm/disc-2019f-mt1-sol.pdf",
+   "note": "Taranmış çözümlü vize kâğıdı"
+  },
+  {
+   "id": "2023-fall-final",
+   "title": "2023 Güz Final",
+   "term": "2023-2024 Fall",
+   "exam": "final",
+   "file": "exams/archive/final/dm1-23-final.pdf",
+   "solutionFile": "exams/archive/final/dm1-23-final_sol.pdf",
+   "note": "10/01/2024 · φ(600), 9 top seçimi, 3 permütasyon derangement, kale polinomu, 20 çiçek GF, özyineleme GF; ek kopya: dm-fin23-sol.pdf ve images/"
+  },
+  {
+   "id": "2022-fall-final",
+   "title": "2022 Güz Final",
+   "term": "2022-2023 Fall",
+   "exam": "final",
+   "file": "exams/archive/final/dm2022fin.pdf",
+   "solutionFile": "exams/archive/final/dm2022fin_annotated.pdf",
+   "note": "04/01/2023 · Yürüyüş/yol/çevrim, topolojik sıralama, iki parçalı çizge, Dijkstra (Antalya), 2-uzunluklu yollar, Max-Flow, PIE, GF"
+  },
+  {
+   "id": "2021-fall-final",
+   "title": "2021 Güz Final",
+   "term": "2021-2022 Fall",
+   "exam": "final",
+   "file": "exams/archive/final/dm-final2021.pdf",
+   "solutionFile": "exams/archive/final/dm-final2021-sol-clean.pdf",
+   "note": "11/01/2022 · Euler/Hamilton, kromatik sayı, topolojik sıralama, Prim MST (Konya), Network Flows, GF; ek çözümler: dm-final2021sol.pdf, dm-final2021sol2.pdf"
+  },
+  {
+   "id": "2020-fall-resit",
+   "title": "2020 Güz Bütünleme (Resit)",
+   "term": "2020-2021 Fall",
+   "exam": "butunleme",
+   "file": "exams/archive/final/dm-2020F-resit.pdf",
+   "note": "12/02/2021 · Kale polinomu, güvercin yuvası, zar oyunu GF, 4-düzenli iki parçalı düzlemsel olmayan çizge, MST"
+  },
+  {
+   "id": "2019-fall-final",
+   "title": "2019 Güz Final (Çözümlü)",
+   "term": "2019-2020 Fall",
+   "exam": "final",
+   "file": "exams/archive/final/dis-2019f-final-sol.pdf",
+   "note": "Taranmış çözümlü final kâğıdı"
+  },
+  {
+   "id": "2018-fall-final",
+   "title": "2018 Güz Final (Çözümlü)",
+   "term": "2018-2019 Fall",
+   "exam": "final",
+   "file": "exams/archive/final/disc-2018f-fin-sol.pdf",
+   "note": "Taranmış çözümlü final kâğıdı"
+  },
+  {
+   "id": "2017-fall-final",
+   "title": "2017 Güz Final (Çözümlü)",
+   "term": "2017-2018 Fall",
+   "exam": "final",
+   "file": "exams/archive/final/discrete2017finalsol.pdf",
+   "note": "Taranmış çözümlü final kâğıdı (CamScanner)"
+  },
+  {
+   "id": "ek-sinav-v3",
+   "title": "Ek Taranmış Sınav Kâğıdı (v3)",
+   "term": "Arşiv",
+   "exam": "other",
+   "file": "exams/archive/v3.pdf",
+   "note": "Arşivde yer alan ek sınav taraması"
+  }
+ ],
+ "questions": [
+  {
+   "id": "2023-fall-mt-p2",
+   "type": "open",
+   "group": "cikmis-vize",
+   "topics": [
+    "counting-basics"
+   ],
+   "exam": "vize",
+   "label": "2023 Güz Vize · P2 (20 puan)",
+   "number": "P2",
+   "points": 20,
+   "lang": "tr",
+   "paper": "exams/archive/midterm/2023G-dm-mt-sol.pdf#page=1",
+   "summary": "Artan tek / azalan çift basamaklı sayılar ve 4 katlı iç içe for döngüsünün çıktı sayısı.",
+   "stemHtml": "<p><strong>(a)</strong> İlk 3 basamağı kesin artan tek rakamlardan, son 3 basamağı kesin azalan çift rakamlardan oluşan kaç adet 6 basamaklı sayı vardır? (Örn. <code>159820</code>, <code>137864</code>)</p><p><strong>(b)</strong> İlk 5 basamağı azalmayan (non-decreasing) tek rakamlardan, son 5 basamağı artmayan (non-increasing) çift rakamlardan oluşan kaç adet 10 basamaklı sayı vardır? (Örn. <code>1337788840</code>)</p><p><strong>(c)</strong> Aşağıdaki C kodunda <code>count</code> kaç olur?</p><pre><code>for(a = 0; a &lt; 40; a++)\n  for(b = a + 5; b &lt; 40; b++)\n    for(c = b + 5; c &lt; 40; c++)\n      for(d = c + 5; d &lt; 40; d++)\n        count += 1;</code></pre>",
+   "hints": [
+    "Kesin artan dizide seçtiğin her k farklı rakamın tek bir sıralaması vardır: kombinasyon $\\binom{n}{k}$.",
+    "(c) şıkkında $b \\ge a+5$ koşulunu $b' = b-4$, $c' = c-8$, $d' = d-12$ kaydırmasıyla kesin artan $0 \\le a < b' < c' < d' \\le 27$ dörtlüsüne dönüştür."
+   ],
+   "solutionHtml": "<p><strong>(a)</strong> Tek rakamlar kümesi $\\{1,3,5,7,9\\}$ (5 eleman) ve çift rakamlar kümesi $\\{0,2,4,6,8\\}$ (5 eleman). 3 farklı tek rakam seçildiğinde tek bir artan sıralama, 3 farklı çift rakam seçildiğinde tek bir azalan sıralama oluşur (ilk basamak tek olduğundan $0$ başa gelemez). Çarpma kuralıyla:<br>$$\\binom{5}{3}\\cdot\\binom{5}{3} = 10 \\cdot 10 = 100.$$</p><p><strong>(b)</strong> Tekrarlı kombinasyon (stars and bars): 5 tek rakamdan tekrarlı 5 seçim $\\binom{5+5-1}{5}=\\binom{9}{5}$, 5 çift rakamdan tekrarlı 5 seçim $\\binom{9}{5}$. Çarpma kuralıyla:<br>$$\\binom{9}{5}\\cdot\\binom{9}{5} = 126^2 = 15876.$$</p><p><strong>(c)</strong> Döngü koşulu $0 \\le a$, $b \\ge a+5$, $c \\ge b+5$, $d \\ge c+5$ ve $d \\le 39$ demektir. Değişken kaydırması yapalım: $a'=a$, $b'=b-4$, $c'=c-8$, $d'=d-12$. O zaman $0 \\le a' < b' < c' < d' \\le 27$ olur. $\\{0,1,\\dots,27\\}$ kümesinde $28$ sayı olduğundan:<br>$$\\text{count} = \\binom{28}{4} = 20475.$$</p>",
+   "ref": "Fall 2023 CSE 221 Midterm · P2"
+  },
+  {
+   "id": "2024-fall-mt-p2a",
+   "type": "open",
+   "group": "cikmis-vize",
+   "topics": [
+    "counting-basics"
+   ],
+   "exam": "vize",
+   "label": "2024 Güz Vize · P2(a) (10 puan)",
+   "number": "P2(a)",
+   "points": 10,
+   "lang": "tr",
+   "paper": "exams/archive/midterm/2024-dm-mt-sol.pdf#page=1",
+   "summary": "20 yüzlü bir zar 5 kez atıldığında toplamın 20 olma sayısı (tekrarlı kombinasyon).",
+   "stemHtml": "<p>Yüzleri $1$'den $20$'ye kadar numaralanmış 20 yüzlü bir zarı $5$ kez atıyorsun. Atışların toplamının tam olarak $20$ gelmesinin kaç farklı yolu vardır? (Örn. $[6,4,2,4,4]$ ve $[1,16,1,1,1]$ sayılır.)</p>",
+   "hints": [
+    "Atış değerleri $x_1+x_2+x_3+x_4+x_5=20$ ve $1 \\le x_i \\le 20$ koşulunu sağlar. Üst sınır $x_i \\le 20$ gerçekten ihlal edilebilir mi kontrol et!"
+   ],
+   "solutionHtml": "<p>$x_i \\ge 1$ olduğu için herhangi bir $x_j$ en fazla $20 - 4(1) = 16 \\le 20$ olabilir; yani $x_i \\le 20$ üst sınırı kendiliğinden sağlanır (PIE gerekmez).</p><p>$y_i = x_i - 1 \\ge 0$ dönüşümüyle denklem $y_1 + y_2 + y_3 + y_4 + y_5 = 15$ olur. Yıldız-çubuk formülüyle:<br>$$\\binom{15 + 5 - 1}{5 - 1} = \\binom{19}{4} = 3876.$$</p>",
+   "ref": "Fall 2024 CSE 221 Midterm · P2(a)"
+  },
+  {
+   "id": "2022-fall-mt-p3",
+   "type": "open",
+   "group": "cikmis-vize",
+   "topics": [
+    "logic-and-quantifiers"
+   ],
+   "exam": "vize",
+   "label": "2022 Güz Vize · P3 (10 puan)",
+   "number": "P3",
+   "points": 10,
+   "lang": "tr",
+   "paper": "exams/archive/midterm/2022-dm-mt.pdf#page=1",
+   "summary": "Niceleyicili çıkarım ispatında adımların gerekçelerini doldurma.",
+   "stemHtml": "<p>Aşağıdaki argümanın geçerliliğini kanıtlayan adımların gerekçelerini (Reasons) yazınız ($a$, evrenden keyfi seçilmiş sabit bir elemandır):</p><p>$$\\forall x\\,[p(x) \\to (q(x) \\land r(x))], \\quad \\forall x\\,[p(x) \\land s(x)] \\;\\therefore\\; \\forall x\\,[r(x) \\land s(x)]$$</p><ol><li>$\\forall x\\,[p(x) \\to (q(x) \\land r(x))]$</li><li>$\\forall x\\,[p(x) \\land s(x)]$</li><li>$p(a) \\to (q(a) \\land r(a))$ &mdash; <em>(S1, Univ. Spec.)</em></li><li>$p(a) \\land s(a)$</li><li>$p(a)$</li><li>$q(a) \\land r(a)$</li><li>$r(a)$</li><li>$s(a)$</li><li>$r(a) \\land s(a)$</li><li>$\\forall x\\,[r(x) \\land s(x)]$ &mdash; <em>(S9, Univ. Gen.)</em></li></ol>",
+   "hints": [
+    "Conjunctive Simplification ($A \\land B \\therefore A$), Modus Ponens ve Rule of Conjunction kurallarını adım numaralarıyla eşleştir."
+   ],
+   "solutionHtml": "<ol><li>Premise</li><li>Premise</li><li>S1, Universal Specification (verilmiş)</li><li>S2, Universal Specification</li><li>S4, Rule of Conjunctive Simplification</li><li>S3 ve S5, Modus Ponens (Rule of Detachment)</li><li>S6, Rule of Conjunctive Simplification</li><li>S4, Rule of Conjunctive Simplification</li><li>S7 ve S8, Rule of Conjunction</li><li>S9, Universal Generalization (verilmiş; $a$ keyfi olduğu için geçerli)</li></ol>",
+   "ref": "Fall 2022 CSE 221 Midterm · P3"
+  },
+  {
+   "id": "2021-fall-mt-p3",
+   "type": "open",
+   "group": "cikmis-vize",
+   "topics": [
+    "logic-and-quantifiers"
+   ],
+   "exam": "vize",
+   "label": "2021 Güz Vize · P3 (20 puan)",
+   "number": "P3",
+   "points": 20,
+   "lang": "tr",
+   "paper": "exams/archive/midterm/dm-mt-2021 (103).pdf#page=1",
+   "summary": "Önermeler mantığında geçerlilik ispatı ve geçersiz argüman için karşı örnek bulma.",
+   "stemHtml": "<p><strong>(a)</strong> Geçerliliği kanıtlayınız: $p \\land q$, $p \\to (r \\land q)$, $r \\to (s \\lor t)$, $\\neg s \\;\\therefore\\; t$.</p><p><strong>(b)</strong> Aşağıdaki argümanın geçersiz olduğunu gösteren bir karşı örnek ($p, q, r$ doğruluk değerleri) veriniz:<br>$$r \\lor \\neg p, \\quad q \\to r, \\quad \\neg p \\to q \\;\\therefore\\; p$$</p>",
+   "hints": [
+    "(b) şıkkında sonucun yanlış olması için $p = 0$ (False) seçmek zorundasın; sonra tüm öncülleri doğru yapan $q, r$ değerlerini belirle."
+   ],
+   "solutionHtml": "<p><strong>(a) İspat:</strong><br>1–4. Öncüller ($p \\land q$, $p \\to (r \\land q)$, $r \\to (s \\lor t)$, $\\neg s$).<br>5. $p$ (S1, Conjunctive Simplification).<br>6. $r \\land q$ (S2, S5, Modus Ponens).<br>7. $r$ (S6, Conjunctive Simplification).<br>8. $s \\lor t$ (S3, S7, Modus Ponens).<br>9. $t$ (S4, S8, Disjunctive Syllogism).</p><p><strong>(b) Karşı örnek:</strong> Sonucun yanlış olması için $p = \\text{F}$ (0) seçelim. Öncül 3 ($\\neg p \\to q$, yani $\\text{T} \\to q$) doğru olmalı $\\Rightarrow q = \\text{T}$ (1). Öncül 2 ($q \\to r$) doğru olmalı $\\Rightarrow r = \\text{T}$ (1). Öncül 1 ($r \\lor \\neg p = \\text{T} \\lor \\text{T} = \\text{T}$) de doğrudur. Yani <strong>$(p, q, r) = (0, 1, 1)$</strong> tüm öncülleri doğru, sonucu yanlış yapar.</p>",
+   "ref": "Fall 2021 CSE 221 Midterm · P3"
+  },
+  {
+   "id": "2023-fall-mt-p4",
+   "type": "open",
+   "group": "cikmis-vize",
+   "topics": [
+    "induction-and-integers"
+   ],
+   "exam": "vize",
+   "label": "2023 Güz Vize · P4 (20 puan)",
+   "number": "P4",
+   "points": 20,
+   "lang": "tr",
+   "paper": "exams/archive/midterm/2023G-dm-mt-sol.pdf#page=2",
+   "summary": "Zayıf tümevarımla faktöriyel toplamı ve güçlü tümevarımla 10i+15j+21k temsili.",
+   "stemHtml": "<p>Matematiksel tümevarım kullanarak kanıtlayınız:</p><p><strong>(a)</strong> $\\forall n \\in \\mathbb{Z}^+: \\; 1\\cdot 1! + 2\\cdot 2! + \\dots + n\\cdot n! = (n+1)! - 1$.</p><p><strong>(b)</strong> $\\forall n \\in \\mathbb{Z}^+, \\; n \\ge 90: \\; \\exists i,j,k \\in \\mathbb{N}\\; [n = 10i + 15j + 21k]$.</p>",
+   "hints": [
+    "(a) şıkkında $k+1$ terimini ekleyince $(k+1)! - 1 + (k+1)(k+1)!$ ifadesinde $(k+1)!$ ortak parantezine al.",
+    "(b) şıkkında güçlü tümevarımda $n-10$ değerine inmek için ardışık $10$ taban durumunu ($90, 91, \\dots, 99$) göstermek yeterlidir."
+   ],
+   "solutionHtml": "<p><strong>(a)</strong> Taban ($n=1$): $1\\cdot 1! = 1 = 2! - 1$ doğru.<br>Varsayım ($n=k$): $\\sum_{m=1}^k m\\cdot m! = (k+1)! - 1$.<br>Adım ($n=k+1$):<br>$$\\sum_{m=1}^{k+1} m\\cdot m! = [(k+1)! - 1] + (k+1)(k+1)! = (k+1)!(1 + k + 1) - 1 = (k+2)! - 1.$$</p><p><strong>(b) Güçlü tümevarım (adım boyu $10$):</strong> $90$'dan $99$'a kadar $10$ taban durumunu yazalım ($10i+15j+21k$):<br>$90=10(9)$, $91=10(7)+21(1)$, $92=10(5)+21(2)$, $93=10(3)+21(3)$, $94=10(1)+21(4)$, $95=10(8)+15(1)$, $96=10(6)+15(1)+21(1)$, $97=10(4)+15(1)+21(2)$, $98=10(2)+15(1)+21(3)$, $99=15(1)+21(4)$.<br>Şimdi $n \\ge 100$ için $90 \\le m < n$ olan tüm $m$'lerde önermenin doğru olduğunu varsayalım. $n - 10 \\ge 90$ olduğundan $n - 10 = 10i + 15j + 21k$ yazılabilir; buradan $n = 10(i+1) + 15j + 21k$ elde edilir.</p>",
+   "ref": "Fall 2023 CSE 221 Midterm · P4"
+  },
+  {
+   "id": "2024-fall-mt-p4",
+   "type": "open",
+   "group": "cikmis-vize",
+   "topics": [
+    "induction-and-integers"
+   ],
+   "exam": "vize",
+   "label": "2024 Güz Vize · P4 (20 puan)",
+   "number": "P4",
+   "points": 20,
+   "lang": "tr",
+   "paper": "exams/archive/midterm/2024-dm-mt-sol.pdf#page=2",
+   "summary": "Fibonacci özdeşliği ve 6, 9, 20 Orh madeni paralarıyla 100+ tutarların üretilmesi.",
+   "stemHtml": "<p>Matematiksel tümevarımla kanıtlayınız:</p><p><strong>(a)</strong> Fibonacci sayıları ($F_0=0, F_1=1, F_n = F_{n-1}+F_{n-2}$) için $\\forall n \\ge 1$:<br>$$F_n F_{n+1} = F_{n+2} F_{n-1} + (-1)^{n+1}.$$</p><p><strong>(b)</strong> 6, 9 ve 20 Orh değerindeki madeni paralarla $100$ ve üzerindeki tüm tamsayı tutarların ($100, 101, 102, \\dots$) ödenebileceğini kanıtlayınız.</p>",
+   "hints": [
+    "(a) şıkkında $F_{k+3}F_k = (F_{k+2}+F_{k+1})F_k$ açılımını yap ve tümevarım varsayımından $F_{k+2}F_{k-1}$ yerine ifadeyi koy.",
+    "(b) şıkkında en küçük bozukluk $6$ olduğundan $100, 101, 102, 103, 104, 105$ ardışık $6$ taban durumunu göster; sonra $+6$ ekle."
+   ],
+   "solutionHtml": "<p><strong>(a)</strong> Taban ($n=1$): Sol $= F_1 F_2 = 1\\cdot 1 = 1$, Sağ $= F_3 F_0 + (-1)^2 = 2\\cdot 0 + 1 = 1$.<br>Varsayım ($n=k$): $F_k F_{k+1} = F_{k+2} F_{k-1} + (-1)^{k+1}$.<br>Adım ($n=k+1$): Sağ taraftan başlayalım:<br>$$F_{k+3} F_k + (-1)^{k+2} = (F_{k+2}+F_{k+1})F_k - (-1)^{k+1}$$<br>Varsayımdan $(-1)^{k+1} = F_k F_{k+1} - F_{k+2}F_{k-1}$ koyarsak:<br>$$= F_{k+2}F_k + F_{k+1}F_k - F_k F_{k+1} + F_{k+2}F_{k-1} = F_{k+2}(F_k + F_{k-1}) = F_{k+2}F_{k+1} = F_{k+1}F_{k+2}.$$</p><p><strong>(b) Güçlü tümevarım (6 taban):</strong><br>$100 = 20(5)$, $101 = 20(4)+9(1)+6(2)$, $102 = 6(17)$, $103 = 20(2)+9(7)$, $104 = 20(4)+6(4)$, $105 = 9(1)+6(16)$.<br>$n \\ge 106$ için $n - 6 \\ge 100$ olduğundan güçlü tümevarım varsayımıyla $n-6$ ödenebilir; bir adet $6$ Orh ekleyerek $n$ elde edilir.</p>",
+   "ref": "Fall 2024 CSE 221 Midterm · P4"
+  },
+  {
+   "id": "2022-fall-mt-p5",
+   "type": "open",
+   "group": "cikmis-vize",
+   "topics": [
+    "relations-functions-pigeonhole"
+   ],
+   "exam": "vize",
+   "label": "2022 Güz Vize · P5 (20 puan)",
+   "number": "P5",
+   "points": 20,
+   "lang": "tr",
+   "paper": "exams/archive/midterm/2022-dm-mt.pdf#page=2",
+   "summary": "100 kişilik partide el sıkışma sayısı ve 10-bit alt dizgi tekrarı için en küçük uzunluk n.",
+   "stemHtml": "<p>(Güvercinleri ve yuvaları açıkça tanımlayınız.)</p><p><strong>(a)</strong> 100 kişilik bir partide herkes rastgele sırayla el sıkışmaktadır. Herhangi bir anda aynı sayıda el sıkışmış en az iki kişinin bulunduğunu gösteriniz.</p><p><strong>(b)</strong> Uzunluğu $n$ olan her ikili dizginin (binary string) aynı $10$-bitlik alt dizgiyi en az iki kez içermesini kesin garanti eden en küçük $n$ değeri kaçtır?</p>",
+   "hints": [
+    "(a) Bir kişi en az $0$, en fazla $99$ el sıkışabilir; ama $0$ ve $99$ aynı anda gerçekleşebilir mi?",
+    "(b) $n$ uzunluğundaki bir dizgide $n - 10 + 1 = n - 9$ adet $10$-bitlik alt dizgi penceresi vardır."
+   ],
+   "solutionHtml": "<p><strong>(a)</strong> <strong>Güvercinler:</strong> 100 kişi. Her kişinin el sıkışma sayısı $\\{0, 1, \\dots, 99\\}$ kümesindedir (100 olasılık). Ancak bir kişi $99$ kişiyle (herkesle) el sıkışmışsa, hiç kimse $0$ el sıkışmış olamaz. Dolayısıyla $0$ ve $99$ aynı anda boş olmayan yuva olamaz; en fazla <strong>99 yuva</strong> aktiftir. $100 > 99$ olduğundan Güvercin Yuvası İlkesi gereği en az iki kişi aynı sayıda el sıkışmıştır.</p><p><strong>(b)</strong> <strong>Yuvalar:</strong> Tüm farklı $10$-bitlik dizgiler ($2^{10} = 1024$ yuva). <strong>Güvercinler:</strong> $n$ uzunluğundaki dizgideki ardışık $10$-bitlik alt dizgiler (sayısı $n - 9$). Tekrarı garanti etmek için $n - 9 \\ge 1024 + 1 = 1025 \\implies n \\ge 1034$. En küçük değer <strong>$n = 1034$</strong>'tür.</p>",
+   "ref": "Fall 2022 CSE 221 Midterm · P5"
+  },
+  {
+   "id": "2023-fall-mt-p5",
+   "type": "open",
+   "group": "cikmis-vize",
+   "topics": [
+    "relations-functions-pigeonhole"
+   ],
+   "exam": "vize",
+   "label": "2023 Güz Vize · P5 (20 puan)",
+   "number": "P5",
+   "points": 20,
+   "lang": "tr",
+   "paper": "exams/archive/midterm/2023G-dm-mt-sol.pdf#page=2",
+   "summary": "12 otopark yerleşiminin tekrar garantisi ve 3B uzayda 9 tamsayı noktanın orta noktası.",
+   "stemHtml": "<p>(Güvercinleri ve yuvaları açıkça tanımlayınız.)</p><p><strong>(a)</strong> 12 araçlık bir otoparka aynı 12 araç her gün rastgele park ediyor. Bir çocuk her akşam fotoğraf çekiyor. İki farklı günde tamamen aynı park düzenini çektiğini garanti etmek için en az kaç gün fotoğraf çekmelidir?</p><p><strong>(b)</strong> 3 boyutlu Kartezyen uzayda koordinatları tamsayı olan $9$ nokta seçilirse, bunlardan en az bir çiftin orta noktasının tüm eksenlerde tamsayı koordinatlara sahip olacağını gösteriniz.</p>",
+   "hints": [
+    "(b) İki tamsayının ortalamasının tamsayı olması için ikisinin de aynı pariteye (ikisi çift veya ikisi tek) sahip olması gerekir."
+   ],
+   "solutionHtml": "<p><strong>(a)</strong> <strong>Yuvalar:</strong> 12 aracın farklı yerleşim permütasyonları ($12!$ yuva). <strong>Güvercinler:</strong> Fotoğraf çekilen günler. Aynı yerleşimi garanti etmek için en az <strong>$12! + 1$ gün</strong> gerekir.</p><p><strong>(b)</strong> <strong>Güvercinler:</strong> Seçilen 9 nokta $(x_i, y_i, z_i) \\in \\mathbb{Z}^3$. <strong>Yuvalar:</strong> Koordinatların (Tek/Çift) parite üçlüleri: $(x\\bmod 2,\\, y\\bmod 2,\\, z\\bmod 2)$, toplam $2^3 = 8$ yuva. $9 > 8$ olduğundan en az iki nokta aynı parite üçlüsüne düşer. Bu iki noktanın her koordinatının toplamı çift olacağından orta noktaları $\\left(\\frac{x_1+x_2}{2},\\frac{y_1+y_2}{2},\\frac{z_1+z_2}{2}\\right) \\in \\mathbb{Z}^3$ olur.</p>",
+   "ref": "Fall 2023 CSE 221 Midterm · P5"
+  },
+  {
+   "id": "2023-fall-fin-p1",
+   "type": "open",
+   "group": "cikmis-final",
+   "topics": [
+    "inclusion-exclusion"
+   ],
+   "exam": "final",
+   "label": "2023 Güz Final · P1 (15 puan)",
+   "number": "P1",
+   "points": 15,
+   "lang": "tr",
+   "paper": "exams/archive/final/dm1-23-final.pdf#page=1",
+   "summary": "600'den küçük ve 600 ile aralarında asal pozitif tamsayıların sayısı (Euler φ fonksiyonu / PIE).",
+   "stemHtml": "<p>$600$'den küçük kaç adet pozitif tamsayı $n$, $\\gcd(n, 600) = 1$ koşulunu sağlar? Hesabınızı gösteriniz.</p>",
+   "hints": [
+    "$600$'ü asal çarpanlarına ayır: $600 = 2^3 \\cdot 3 \\cdot 5^2$. PIE ile $2$, $3$ veya $5$'e bölünmeyenleri say."
+   ],
+   "solutionHtml": "<p>$600 = 2^3 \\cdot 3 \\cdot 5^2$ olduğundan $n$'in $600$ ile aralarında asal olması, $2$, $3$ ve $5$'in hiçbirine bölünmemesi demektir. Koşullar: $c_1: 2\\mid n$, $c_2: 3\\mid n$, $c_3: 5\\mid n$ ($N=600$):</p><p>$$\\varphi(600) = 600 - \\left(\\frac{600}{2} + \\frac{600}{3} + \\frac{600}{5}\\right) + \\left(\\frac{600}{6} + \\frac{600}{10} + \\frac{600}{15}\\right) - \\frac{600}{30}$$<br>$$= 600 - (300 + 200 + 120) + (100 + 60 + 40) - 20 = 600 - 620 + 200 - 20 = 160.$$</p><p>Kısa Euler formülüyle kontrol: $600\\left(1-\\frac{1}{2}\\right)\\left(1-\\frac{1}{3}\\right)\\left(1-\\frac{1}{5}\\right) = 600\\cdot\\frac{1}{2}\\cdot\\frac{2}{3}\\cdot\\frac{4}{5} = 160$.</p>",
+   "ref": "Fall 2023 CSE 221 Final · P1"
+  },
+  {
+   "id": "2023-fall-fin-p2",
+   "type": "open",
+   "group": "cikmis-final",
+   "topics": [
+    "inclusion-exclusion"
+   ],
+   "exam": "final",
+   "label": "2023 Güz Final · P2 (15 puan)",
+   "number": "P2",
+   "points": 15,
+   "lang": "tr",
+   "paper": "exams/archive/final/dm1-23-final.pdf#page=1",
+   "summary": "Her renkten 3'er top bulunan torbadan 9 top seçme (PIE ile üst sınırlı denklem).",
+   "stemHtml": "<p>Alice içinde $3$ kırmızı, $3$ mavi, $3$ yeşil ve $3$ beyaz top bulunan bir torbadan $9$ topu kaç farklı şekilde seçebilir? Hesabınızı ve son formülünüzü açıkça yazınız.</p>",
+   "hints": [
+    "$x_1+x_2+x_3+x_4=9$, $0 \\le x_i \\le 3$ denklemini $c_i: x_i \\ge 4$ yasak koşullarıyla PIE kullanarak çöz."
+   ],
+   "solutionHtml": "<p>Denklem: $x_1+x_2+x_3+x_4=9$, $0 \\le x_i \\le 3$. Yasak koşul $c_i: x_i \\ge 4$.</p><ul><li>$S_0 = \\binom{9+4-1}{3} = \\binom{12}{3} = 220$</li><li>$S_1 = \\binom{4}{1}\\binom{5+4-1}{3} = 4\\binom{8}{3} = 4\\cdot 56 = 224$</li><li>$S_2 = \\binom{4}{2}\\binom{1+4-1}{3} = 6\\binom{4}{3} = 6\\cdot 4 = 24$</li><li>$S_3 = S_4 = 0$ (çünkü $3\\cdot 4 = 12 > 9$).</li></ul><p>$$\\bar{N} = 220 - 224 + 24 = 20.$$</p><p><em>Hızlı sağlaması (tümleyen):</em> 12 toptan 9 seçmek, 3 topu torbada bırakmakla aynıdır: $y_1+y_2+y_3+y_4=3, y_i\\ge 0 \\implies \\binom{3+4-1}{3}=\\binom{6}{3}=20$.</p>",
+   "ref": "Fall 2023 CSE 221 Final · P2"
+  },
+  {
+   "id": "2023-fall-fin-p3",
+   "type": "open",
+   "group": "cikmis-final",
+   "topics": [
+    "inclusion-exclusion"
+   ],
+   "exam": "final",
+   "label": "2023 Güz Final · P3 (15 puan)",
+   "number": "P3",
+   "points": 15,
+   "lang": "tr",
+   "paper": "exams/archive/final/dm1-23-final.pdf#page=1",
+   "summary": "Üç rastgele permütasyonda hiçbir çiftin aynı konumda eşleşmeme olasılığı (derangement üst sınırı).",
+   "stemHtml": "<p>Alice, Bob ve Charlie her biri $1$'den $20$'ye kadar sayıların rastgele bir permütasyonunu oluşturuyor. İncelediklerinde <strong>hiçbir çiftin</strong> aynı indekste aynı sayıyı içermediğini görüyorlar (örn. 2. indekste ikisinde de $3$ yok).</p><p><strong>(a)</strong> Derangement formülünü kullanarak bu olayın olasılığı için çok basit bir üst sınır bulunuz.</p><p><strong>(b)</strong> Bu değer neden kesin olasılık değil de yalnızca bir üst sınırdır?</p>",
+   "hints": [
+    "İki rastgele permütasyonun hiçbir konumda eşleşmeme olasılığı $d_{20}/20! \\approx e^{-1}$'dir. Üç çift var: (A,B), (A,C), (B,C)."
+   ],
+   "solutionHtml": "<p><strong>(a)</strong> İki rastgele permütasyonun aynı indekste çakışmaması bir derangement olayıdır ve olasılığı $P(E_{AB}) = \\frac{d_{20}}{20!} \\approx \\frac{1}{e}$'dir. (A,B), (A,C) ve (B,C) üç çifti için kaba bağımsızlık çarpımı veya koşullu değerlendirme yapıldığında:<br>$$P(E_{AB} \\cap E_{AC} \\cap E_{BC}) \\le P(E_{AB})\\cdot P(E_{AC})\\cdot P(E_{BC}) \\approx e^{-3} \\approx 0.0498.$$</p><p><em>Not:</em> Kesinlikle geçerli daha basit bir üst sınır da $P(E_{AB} \\cap E_{AC}) = (d_{20}/20!)^2 \\approx e^{-2}$'dir; ancak üçüncü çift $E_{BC}$ koşulu altında her konumda A'nın değeri yasaklandığı için kalan $19$ değerde eşleşme olasılığı hafifçe artar (negatif korelasyon), dolayısıyla $P(E_{BC}\\mid E_{AB}\\cap E_{AC}) < e^{-1}$ olur ve $e^{-3}$ üst sınır kalır.</p><p><strong>(b)</strong> Çünkü $E_{AB}$, $E_{AC}$ ve $E_{BC}$ olayları <strong>bağımsız değildir</strong>. B ve C'nin ikisi de A ile hiçbir indekste çakışmıyorsa, her konumda seçebilecekleri ortak havuz $20$'den $19$'a düşer; bu da B ile C'nin kendi aralarında çakışma olasılığını artırır (dolayısıyla çakışmama olasılığını $e^{-1}$'in altına çeker).</p>",
+   "ref": "Fall 2023 CSE 221 Final · P3"
+  },
+  {
+   "id": "2022-fall-fin-p7",
+   "type": "open",
+   "group": "cikmis-final",
+   "topics": [
+    "inclusion-exclusion"
+   ],
+   "exam": "final",
+   "label": "2022 Güz Final · P7 (15 puan)",
+   "number": "P7",
+   "points": 15,
+   "lang": "tr",
+   "paper": "exams/archive/final/dm2022fin.pdf#page=3",
+   "summary": "Her biri 10 puanlık 10 sorudan toplam 50 puan almanın kaç farklı yolu olduğu (PIE).",
+   "stemHtml": "<p>Bir sınavda her biri $10$ puan değerinde $10$ soru vardır. Bir öğrenci bu sınavdan toplam $50$ puanı kaç farklı puan dağılımıyla alabilir? (Her sorudan $0$ ile $10$ arasında tamsayı puan alınabilir.)</p>",
+   "hints": [
+    "$x_1 + \\dots + x_{10} = 50$, $0 \\le x_i \\le 10$. Yasak koşul $c_i: x_i \\ge 11$."
+   ],
+   "solutionHtml": "<p>$x_1 + x_2 + \\dots + x_{10} = 50$ denkleminde $0 \\le x_i \\le 10$. Yasak koşul $c_i: x_i \\ge 11$. En fazla $\\lfloor 50/11 \\rfloor = 4$ koşul aynı anda ihlal edilebilir. PIE ile:</p><p>$$\\bar{N} = \\binom{59}{9} - \\binom{10}{1}\\binom{48}{9} + \\binom{10}{2}\\binom{37}{9} - \\binom{10}{3}\\binom{26}{9} + \\binom{10}{4}\\binom{15}{9}.$$</p>",
+   "ref": "Fall 2022 CSE 221 Final · P7"
+  },
+  {
+   "id": "2023-fall-fin-p5",
+   "type": "open",
+   "group": "cikmis-final",
+   "topics": [
+    "generating-functions"
+   ],
+   "exam": "final",
+   "label": "2023 Güz Final · P5 (20 puan)",
+   "number": "P5",
+   "points": 20,
+   "lang": "tr",
+   "paper": "exams/archive/final/dm1-23-final.pdf#page=2",
+   "summary": "6 farklı çiçek kısıtıyla 20 çiçeklik buket hazırlama (üreten fonksiyon sadeleştirmesi).",
+   "stemHtml": "<p>Bir çiçekçi $20$ çiçeklik bir buketi aşağıdaki kısıtlarla kaç farklı şekilde hazırlayabilir?</p><ul><li>En az $4$ gül</li><li>Pozitif çift sayıda lale ($2,4,6,\\dots$)</li><li>Tek sayıda papatya ($1,3,5,\\dots$)</li><li>$0$ veya $1$ orkide</li><li>$0$ veya $1$ zambak</li><li>$5$'in pozitif katı sayıda yasemin ($5,10,15,\\dots$)</li></ul>",
+   "hints": [
+    "Her çiçeğin polinomunu kapalı forma çevir ve $(1-x^2)^2 = (1-x)^2(1+x)^2$ özdeşliğiyle $(1+x)^2$ çarpanını sadeleştir!"
+   ],
+   "solutionHtml": "<p>Üreten fonksiyon:</p><p>$$f(x) = \\underbrace{\\frac{x^4}{1-x}}_{\\text{gül}} \\cdot \\underbrace{\\frac{x^2}{1-x^2}}_{\\text{lale}} \\cdot \\underbrace{\\frac{x}{1-x^2}}_{\\text{papatya}} \\cdot \\underbrace{(1+x)}_{\\text{orkide}} \\cdot \\underbrace{(1+x)}_{\\text{zambak}} \\cdot \\underbrace{\\frac{x^5}{1-x^5}}_{\\text{yasemin}}$$</p><p>Paydaki kuvvetler toplamı $4+2+1+5 = 12$. Paydadaki $(1-x^2)^2 = (1-x)^2(1+x)^2$ yazılınca $(1+x)^2$ sadeleşir:</p><p>$$f(x) = \\frac{x^{12}}{(1-x)^3(1-x^5)} = x^{12}\\cdot (1-x)^{-3} \\cdot (1 + x^5 + x^{10} + \\dots).$$</p><p>$x^{20}$ katsayısı için $(1-x)^{-3}(1+x^5+\\dots)$ içindeki $x^8$ katsayısını ararız:</p><p>$$[x^8] = \\binom{8+3-1}{8} + \\binom{3+3-1}{3} = \\binom{10}{2} + \\binom{5}{2} = 45 + 10 = 55.$$</p>",
+   "ref": "Fall 2023 CSE 221 Final · P5"
+  },
+  {
+   "id": "2023-fall-fin-p6",
+   "type": "open",
+   "group": "cikmis-final",
+   "topics": [
+    "generating-functions"
+   ],
+   "exam": "final",
+   "label": "2023 Güz Final · P6 (20 puan)",
+   "number": "P6",
+   "points": 20,
+   "lang": "tr",
+   "paper": "exams/archive/final/dm1-23-final.pdf#page=2",
+   "summary": "a_0=0, a_1=1, a_n = 5a_{n-1} - 6a_{n-2} özyinelemesinin üreten fonksiyonla kapalı form çözümü.",
+   "stemHtml": "<p>$a_0 = 0$, $a_1 = 1$ ve $\\forall n \\ge 2: a_n = 5a_{n-1} - 6a_{n-2}$ özyineleme bağıntısı için <strong>üreten fonksiyonlar</strong> kullanarak $a_n$'in yalnızca $n$'e bağlı kapalı formülünü bulunuz.</p>",
+   "hints": [
+    "$A(x) = \\sum_{n\\ge 0} a_n x^n$ tanımla; $A(x) - 5xA(x) + 6x^2A(x)$ ifadesini hesapla ve basit kesirlere ayır."
+   ],
+   "solutionHtml": "<p>$A(x) = \\sum_{n=0}^{\\infty} a_n x^n$ olsun. $n \\ge 2$ için $a_n - 5a_{n-1} + 6a_{n-2} = 0$ olduğundan:</p><p>$$(1 - 5x + 6x^2)A(x) = a_0 + (a_1 - 5a_0)x = 0 + (1 - 0)x = x.$$</p><p>Paydayı çarpanlarına ayıralım: $1 - 5x + 6x^2 = (1 - 2x)(1 - 3x)$. Basit kesirlere ayırma:</p><p>$$A(x) = \\frac{x}{(1-2x)(1-3x)} = \\frac{C}{1-3x} + \\frac{D}{1-2x} \\implies C(1-2x) + D(1-3x) = x.$$</p><p>$x = 1/3 \\Rightarrow C(1/3) = 1/3 \\Rightarrow C = 1$. $x = 1/2 \\Rightarrow D(-1/2) = 1/2 \\Rightarrow D = -1$.</p><p>$$A(x) = \\frac{1}{1-3x} - \\frac{1}{1-2x} = \\sum_{n=0}^{\\infty} (3^n - 2^n)x^n \\implies \\mathbf{a_n = 3^n - 2^n}.$$</p><p><em>Kontrol:</em> $a_0=0, a_1=1, a_2=5, a_3=19$ (tutuyor).</p>",
+   "ref": "Fall 2023 CSE 221 Final · P6"
+  },
+  {
+   "id": "2022-fall-fin-p5b",
+   "type": "open",
+   "group": "cikmis-final",
+   "topics": [
+    "graph-theory-basics"
+   ],
+   "exam": "final",
+   "label": "2022 Güz Final · P5(b) (8 puan)",
+   "number": "P5(b)",
+   "points": 8,
+   "lang": "tr",
+   "paper": "exams/archive/final/dm2022fin.pdf#page=2",
+   "summary": "100 düğümlü 6-düzenli bir çizgede uzunluğu 2 olan kaç yol vardır?",
+   "stemHtml": "<p>$100$ düğümlü $6$-düzenli ($6$-regular) basit bir yönsüz çizgede uzunluğu $2$ olan (2 kenar, 3 düğüm ziyaret eden, örn. $u-t-w$) kaç farklı yol vardır?</p>",
+   "hints": [
+    "Her uzunluk-2 yolunun benzersiz bir orta düğümü vardır; derece $d(v)$ olan bir orta düğümden kaç çift komşu seçilebilir?"
+   ],
+   "solutionHtml": "<p>Basit çizgede uzunluğu $2$ olan her yönsüz yol ($u-v-w$, $u \\neq w$), tam olarak bir orta düğüm $v$ ve $v$'nin iki farklı komşusu $\\{u,w\\}$ tarafından belirlenir. Derecesi $d(v)=6$ olan her düğüm $\\binom{6}{2} = 15$ adet uzunluk-2 yolun merkezidir.</p><p>Toplam $100$ düğüm olduğundan:<br>$$\\sum_{v \\in V} \\binom{\\deg(v)}{2} = 100 \\cdot \\binom{6}{2} = 100 \\cdot 15 = 1500.$$</p><p><em>Not:</em> Yönlü (sıralı $u-v-w$ ve $w-v-u$ ayrı sayılırsa) bunun iki katı $3000$ olur; yönsüz çizgede standart yol sayısı $1500$'dür.</p>",
+   "ref": "Fall 2022 CSE 221 Final · P5(b)"
+  },
+  {
+   "id": "2020-fall-resit-p4",
+   "type": "open",
+   "group": "cikmis-final",
+   "topics": [
+    "graph-theory-basics"
+   ],
+   "exam": "butunleme",
+   "label": "2020 Güz Bütünleme · P4 (20 puan)",
+   "number": "P4",
+   "points": 20,
+   "lang": "tr",
+   "paper": "exams/archive/final/dm-2020F-resit.pdf#page=1",
+   "summary": "4-düzenli, iki parçalı ve düzlemsel olmayan çizge oluşturma ve düzlemsel olmadığını ispatlama.",
+   "stemHtml": "<p><strong>(a)</strong> $4$-düzenli ($4$-regular), iki parçalı (bipartite) ve düzlemsel olmayan (non-planar) bir basit çizge tanımlayınız.</p><p><strong>(b)</strong> Verdiğiniz çizgenin gerçekten düzlemsel olmadığını Euler düzlemsellik eşitsizliği ile kanıtlayınız.</p>",
+   "hints": [
+    "Tam iki parçalı $K_{4,4}$ çizgesinin düğüm ve kenar sayısını hesapla; üçgen (uzunluk-3 çevrim) içermediği için $e \\le 2v - 4$ sınırını kullan."
+   ],
+   "solutionHtml": "<p><strong>(a)</strong> Tam iki parçalı çizge <strong>$K_{4,4}$</strong> seçilebilir: iki ayrık küme $V_1=\\{u_1,u_2,u_3,u_4\\}$, $V_2=\\{v_1,v_2,v_3,v_4\\}$ ve aralarındaki tüm $4\\times 4 = 16$ kenar. Her düğümün derecesi $4$'tür ($4$-regular) ve tanım gereği iki parçalıdır.</p><p><strong>(b)</strong> $K_{4,4}$ iki parçalı olduğu için tek uzunluklu çevrim, dolayısıyla üçgen ($C_3$) içermez. Bağlı ve üçgensiz her basit düzlemsel çizge ($v \\ge 3$) için $e \\le 2v - 4$ eşitsizliği sağlanmak zorundadır. $K_{4,4}$'te $v = 8$ ve $e = 16$'dır:<br>$$2v - 4 = 2(8) - 4 = 12 < 16 = e.$$</p><p>Eşitsizlik bozulduğundan (ayrıca $K_{3,3}$'ü alt çizge olarak içerdiğinden) $K_{4,4}$ <strong>düzlemsel değildir</strong>.</p>",
+   "ref": "Fall 2020 CSE 221 Resit · P4"
+  },
+  {
+   "id": "2022-fall-fin-p4-p6",
+   "type": "open",
+   "group": "cikmis-final",
+   "topics": [
+    "trees-shortest-paths-flows"
+   ],
+   "exam": "final",
+   "label": "2022 Güz Final · P4 & P6 (35 puan)",
+   "number": "P4 & P6",
+   "points": 35,
+   "lang": "tr",
+   "paper": "exams/archive/final/dm2022fin.pdf#page=1",
+   "summary": "Antalya çıkışlı Dijkstra en kısa yol tablosu ve artık çizge ile Max-Flow Min-Cut ispatı.",
+   "stemHtml": "<p><strong>P4 (Dijkstra):</strong> Sınav kâğıdındaki Ege–Akdeniz şehir haritasında <strong>Antalya</strong> başlangıç düğümünden diğer tüm şehirlere en kısa yolları Dijkstra algoritması tablosunu satır satır doldurarak bulunuz.</p><p><strong>P6 (Max-Flow):</strong> Verilen akış ağında (1) artık çizgeyi (residual graph) çizip akışın artırılıp artırılamayacağını bulunuz, (2) artırıcı yol boyunca akışı güncelleyiniz, (3) yeni akışın maksimum olduğunu bir $s$–$t$ kesimi (min-cut) göstererek kanıtlayınız.</p>",
+   "hints": [
+    "Dijkstra'da her adımda henüz kesinleşmemiş (unexplored) düğümlerden mesafesi en küçük olanı seçip yalnızca komşularını gevşet (relax).",
+    "Max-Flow'da artık çizgede $s$'den $t$'ye yol kalmadığında, $s$'den ulaşılabilen düğümler kümesi $S$ ile $T = V \\setminus S$ kesiminin kapasitesi mevcut akış değerine eşit olur."
+   ],
+   "solutionHtml": "<p>Harita ve ağ diyagramının tam çözümlü hâli için üstteki <em>Sınav kâğıdını aç</em> bağlantısından <code>dm2022fin.pdf</code> ve açıklamalı çözüm dosyası <code>dm2022fin_annotated.pdf</code> incelenebilir.</p><p><strong>P6 Maksimumluk İspat Şablonu:</strong> Artırıcı yol kalmadığında artık çizgede $s$'den ulaşılabilen düğümleri $S$, kalanları $T = V \\setminus S$ kümesine koy. $(S, T)$ kesiminden ileri geçen tüm kenarlar doymuş ($f(e)=c(e)$), geri gelen kenarlar sıfır ($f(e)=0$) olduğundan $c(S,T) = |f|$ çıkar; <strong>Max-Flow Min-Cut Teoremi</strong> gereği akış maksimumdur.</p>",
+   "note": "Harita ve kenar ağırlıkları/kapasiteleri ham sınav kâğıdındaki şekillerdedir.",
+   "ref": "Fall 2022 CSE 221 Final · P4 & P6"
+  },
+  {
+   "id": "2021-fall-fin-p4-p5",
+   "type": "open",
+   "group": "cikmis-final",
+   "topics": [
+    "trees-shortest-paths-flows"
+   ],
+   "exam": "final",
+   "label": "2021 Güz Final · P4 & P5 (35 puan)",
+   "number": "P4 & P5",
+   "points": 35,
+   "lang": "tr",
+   "paper": "exams/archive/final/dm-final2021.pdf#page=1",
+   "summary": "Konya çıkışlı Prim MST algoritması ve akış ağında maksimum akış + artık çizge.",
+   "stemHtml": "<p><strong>P4 (Prim MST):</strong> Sınav kâğıdındaki haritada <strong>Konya</strong> şehrinden başlayarak Prim algoritması ile en küçük kapsayan ağacı (MST) bulunuz ve şehirleri ağaca eklenme sırasına göre yazınız.</p><p><strong>P5 (Network Flows):</strong> Verilen $s-A,B,C,D-t$ akış ağında kenar akış/kapasite değerleri verildiğine göre (1) ağın maksimum akışını hesaplayınız ve (2) mevcut akışın artık çizgesini (residual graph) çiziniz.</p>",
+   "hints": [
+    "Prim her adımda mevcut ağacı ağacın dışındaki bir düğüme bağlayan en hafif kenarı seçer (döngü oluşturmaz).",
+    "Artık çizgede kapasitesi $c$ ve akışı $f$ olan her $(u,v)$ kenarı için ileri artık kapasite $c-f > 0$ ve geri artık kapasite $f > 0$ okları çizilir."
+   ],
+   "solutionHtml": "<p>Tam harita ve kenar diyagramı çözümleri için <code>dm-final2021-sol-clean.pdf</code> dosyasına bakınız. <strong>Prim kuralı:</strong> $n$ şehirlik bağlı haritada MST her zaman tam $n-1$ kenar içerir ve her adımda ağaçtaki düğümlerle dışarıdaki düğümler arasındaki minimum ağırlıklı kesim kenarı seçilir. <strong>Artık çizge kuralı:</strong> $f(u,v) = c(u,v)$ ise (doymuş kenar) ileri ok çizilmez, yalnızca $f(u,v)$ ağırlıklı geri ok çizilir.</p>",
+   "note": "Harita ve ağ diyagramı ham sınav kâğıdındadır.",
+   "ref": "Fall 2021 CSE 221 Final · P4 & P5"
+  },
+  {
+   "id": "cse221-p01",
+   "type": "mcq",
+   "group": "alistirma",
+   "topics": [
+    "counting-basics"
+   ],
+   "lang": "tr",
+   "stem": "x1 + x2 + x3 + x4 = 10 denkleminin negatif olmayan tamsayı (x_i >= 0) çözümlerinin sayısı kaçtır?",
+   "options": [
+    "C(10, 4) = 210",
+    "C(13, 3) = 286",
+    "C(14, 4) = 1001",
+    "4^10"
+   ],
+   "answer": 1,
+   "why": "Yıldız-çubuk (tekrarlı kombinasyon) formülüyle n=4 değişken ve r=10 toplam için C(10+4-1, 4-1) = C(13, 3) = 286.",
+   "ref": "Alıştırma · CSE 221 Lec 1 slaytları"
+  },
+  {
+   "id": "cse221-p02",
+   "type": "mcq",
+   "group": "alistirma",
+   "topics": [
+    "counting-basics"
+   ],
+   "lang": "tr",
+   "stem": "n=4 çift dengeli parantez (veya hiçbir önekte A sayısı T sayısını geçmeyen 4 A ve 4 T dizilimi) sayısı kaçtır?",
+   "options": [
+    "C_4 = 14",
+    "C(8, 4) = 70",
+    "4! = 24",
+    "2^4 = 16"
+   ],
+   "answer": 0,
+   "why": "4. Catalan sayısı C_4 = (1/5)·C(8,4) = 70/5 = 14'tür.",
+   "ref": "Alıştırma · CSE 221 Lec 1 slaytları"
+  },
+  {
+   "id": "cse221-p03",
+   "type": "mcq",
+   "group": "alistirma",
+   "topics": [
+    "logic-and-quantifiers"
+   ],
+   "lang": "tr",
+   "stem": "p -> q koşullu önermesinin karşıt tersi (contrapositive) aşağıdakilerden hangisidir?",
+   "options": [
+    "q -> p",
+    "¬p -> ¬q",
+    "¬q -> ¬p",
+    "p ∧ ¬q"
+   ],
+   "answer": 2,
+   "why": "p -> q ⇔ ¬q -> ¬p her zaman mantıksal denktir; q -> p karşıt (converse), ¬p -> ¬q ters (inverse) önermedir.",
+   "ref": "Alıştırma · CSE 221 Lec 2 slaytları & Laws-Rules"
+  },
+  {
+   "id": "cse221-p04",
+   "type": "mcq",
+   "group": "alistirma",
+   "topics": [
+    "logic-and-quantifiers"
+   ],
+   "lang": "tr",
+   "stem": "∃x p(x) öncülünden p(c) elde edildikten sonra, c üzerinde Universal Generalization (∀x) neden uygulanamaz?",
+   "options": [
+    "Çünkü Existential Specification yalnızca belirli (particular) bir c verir; c evrenden keyfi (arbitrary) seçilmemiştir",
+    "Çünkü ∃x öncülü ispatlarda kullanılamaz",
+    "Çünkü p(c) bir çelişkidir",
+    "Çünkü Universal Generalization yalnızca p -> q için geçerlidir"
+   ],
+   "answer": 0,
+   "why": "Laws-Rules tablosunda Universal Generalization yalnızca 'arbitrary a' için geçerlidir; ∃x'ten gelen c belirli bir elemandır.",
+   "ref": "Alıştırma · CSE 221 Lec 2 slaytları & Laws-Rules"
+  },
+  {
+   "id": "cse221-p05",
+   "type": "mcq",
+   "group": "alistirma",
+   "topics": [
+    "induction-and-integers"
+   ],
+   "lang": "tr",
+   "stem": "100 ve üzeri tüm tamsayıların 6, 9 ve 20 birimlik paralarla yazılabileceğini güçlü tümevarımla (+6 adımıyla) kanıtlamak için kaç ardışık taban durumu yeterlidir?",
+   "options": [
+    "1 taban durumu (n=100)",
+    "6 taban durumu (n=100..105)",
+    "9 taban durumu (n=100..108)",
+    "20 taban durumu (n=100..119)"
+   ],
+   "answer": 1,
+   "why": "n >= 106 için n-6 >= 100 olduğundan 6 ardışık taban (100..105) yeterlidir; her birine 6 ekleyerek sonraki tüm tamsayılar üretilir.",
+   "ref": "Alıştırma · CSE 221 Lec 4 slaytları"
+  },
+  {
+   "id": "cse221-p06",
+   "type": "mcq",
+   "group": "alistirma",
+   "topics": [
+    "induction-and-integers"
+   ],
+   "lang": "tr",
+   "stem": "ax + by = c lineer Diophantine denkleminin tamsayı (x, y) çözümüne sahip olması için gerek ve yeter koşul nedir?",
+   "options": [
+    "a ve b asal olmalıdır",
+    "gcd(a, b) | c (ebob c'yi bölmelidir)",
+    "lcm(a, b) | c",
+    "a + b = c olmalıdır"
+   ],
+   "answer": 1,
+   "why": "Bézout özdeşliği gereği ax + by biçimindeki sayılar tam olarak gcd(a, b)'nin katlarıdır; çözüm ⇔ gcd(a,b) | c.",
+   "ref": "Alıştırma · CSE 221 Lec 4 slaytları"
+  },
+  {
+   "id": "cse221-p07",
+   "type": "mcq",
+   "group": "alistirma",
+   "topics": [
+    "relations-functions-pigeonhole"
+   ],
+   "lang": "tr",
+   "stem": "|A| = m ve |B| = n olan sonlu kümeler için A'dan B'ye toplam kaç adet bağıntı (relation) ve kaç adet fonksiyon (function) vardır?",
+   "options": [
+    "mn bağıntı, m^n fonksiyon",
+    "2^(mn) bağıntı, n^m fonksiyon",
+    "2^(m+n) bağıntı, m^n fonksiyon",
+    "n^m bağıntı, 2^(mn) fonksiyon"
+   ],
+   "answer": 1,
+   "why": "Her bağıntı A×B'nin alt kümesidir (|A×B|=mn -> 2^(mn) bağıntı). Her fonksiyon A'daki m elemanın her birine B'den n seçenek atar (n^m).",
+   "ref": "Alıştırma · CSE 221 Lec 5 slaytları"
+  },
+  {
+   "id": "cse221-p08",
+   "type": "mcq",
+   "group": "alistirma",
+   "topics": [
+    "relations-functions-pigeonhole"
+   ],
+   "lang": "tr",
+   "stem": "Bir A kümesi üzerindeki R bağıntısının kısmi sıralama (partial order) olması için hangi üç özelliği sağlamalıdır?",
+   "options": [
+    "Yansıyan (reflexive), simetrik (symmetric), geçişli (transitive)",
+    "Yansıyan (reflexive), ters simetrik (antisymmetric), geçişli (transitive)",
+    "Yansımasız (irreflexive), simetrik, geçişli",
+    "Birebir, örten, tersinir"
+   ],
+   "answer": 1,
+   "why": "Yansıyan + simetrik + geçişli denklik bağıntısı (equivalence relation), yansıyan + ters simetrik + geçişli ise kısmi sıralamadır (partial order).",
+   "ref": "Alıştırma · CSE 221 Lec 5 slaytları"
+  },
+  {
+   "id": "cse221-p09",
+   "type": "mcq",
+   "group": "alistirma",
+   "topics": [
+    "inclusion-exclusion"
+   ],
+   "lang": "tr",
+   "stem": "n=4 elemanlı bir kümenin hiçbir elemanının kendi yerinde olmadığı permütasyon (derangement d_4) sayısı kaçtır?",
+   "options": [
+    "2",
+    "9",
+    "15",
+    "24"
+   ],
+   "answer": 1,
+   "why": "d_4 = 4!(1 - 1/1! + 1/2! - 1/3! + 1/4!) = 24(1/2 - 1/6 + 1/24) = 12 - 4 + 1 = 9.",
+   "ref": "Alıştırma · CSE 221 Lec 8 slaytları"
+  },
+  {
+   "id": "cse221-p10",
+   "type": "mcq",
+   "group": "alistirma",
+   "topics": [
+    "inclusion-exclusion"
+   ],
+   "lang": "tr",
+   "stem": "Kale polinomlarında ayrık (ortak satır/sütun paylaşmayan) B_1 ve B_2 tahtalarının birleşimi için R(x, B) nedir?",
+   "options": [
+    "R(x, B_1) + R(x, B_2)",
+    "R(x, B_1) · R(x, B_2)",
+    "R(x, B_1) + x · R(x, B_2)",
+    "R(x, B_1) - R(x, B_2)"
+   ],
+   "answer": 1,
+   "why": "Ayrık tahtalardaki kaleler birbirini tehdit etmediğinden yerleşim seçimleri bağımsızdır ve kale polinomları çarpılır: R(x,B)=R(x,B_1)·R(x,B_2).",
+   "ref": "Alıştırma · CSE 221 Rook Polynomials notları"
+  },
+  {
+   "id": "cse221-p11",
+   "type": "mcq",
+   "group": "alistirma",
+   "topics": [
+    "generating-functions"
+   ],
+   "lang": "tr",
+   "stem": "1 / (1 - x)^k üreten fonksiyonunun seri açılımında x^r teriminin katsayısı nedir?",
+   "options": [
+    "C(k, r)",
+    "C(k + r - 1, r)",
+    "(-1)^r · C(k + r - 1, r)",
+    "k^r"
+   ],
+   "answer": 1,
+   "why": "Genişletilmiş binom teoremiyle (1-x)^(-k) = sum_{r>=0} C(-k,r)(-x)^r = sum_{r>=0} C(k+r-1,r) x^r.",
+   "ref": "Alıştırma · CSE 221 Lec 9 slaytları"
+  },
+  {
+   "id": "cse221-p12",
+   "type": "mcq",
+   "group": "alistirma",
+   "topics": [
+    "generating-functions"
+   ],
+   "lang": "tr",
+   "stem": "Bir değişken yalnızca 'pozitif çift sayılar' (2, 4, 6, ...) değerlerini alabiliyorsa üreten fonksiyon çarpanı hangisidir?",
+   "options": [
+    "1 / (1 - x^2)",
+    "x^2 / (1 - x^2)",
+    "x / (1 - x^2)",
+    "(1 + x)^2"
+   ],
+   "answer": 1,
+   "why": "x^2 + x^4 + x^6 + ... = x^2(1 + x^2 + x^4 + ...) = x^2 / (1 - x^2). (1/(1-x^2) ise 0'ı da içerir.)",
+   "ref": "Alıştırma · CSE 221 Lec 9 slaytları"
+  },
+  {
+   "id": "cse221-p13",
+   "type": "mcq",
+   "group": "alistirma",
+   "topics": [
+    "graph-theory-basics"
+   ],
+   "lang": "tr",
+   "stem": "Tam iki parçalı K_{3,4} çizgesi ve tam K_9 çizgesinin kromatik sayıları (chromatic number) sırasıyla nedir?",
+   "options": [
+    "3 ve 9",
+    "2 ve 9",
+    "4 ve 8",
+    "2 ve 8"
+   ],
+   "answer": 1,
+   "why": "Kenarı olan her iki parçalı çizgenin kromatik sayısı 2'dir (K_{3,4} -> 2). Tam çizge K_n'de her düğüm diğer tüm düğümlere komşudur, bu yüzden χ(K_9) = 9.",
+   "ref": "Alıştırma · CSE 221 Fall 2021 Final & Çizge notları"
+  },
+  {
+   "id": "cse221-p14",
+   "type": "mcq",
+   "group": "alistirma",
+   "topics": [
+    "graph-theory-basics"
+   ],
+   "lang": "tr",
+   "stem": "Bağlı bir yönsüz çizgede kapalı olmayan (başlangıç ≠ bitiş) bir Euler izi (Eulerian trail) bulunması için gerek ve yeter koşul nedir?",
+   "options": [
+    "Tüm düğümlerin derecesi çift olmalıdır",
+    "Tam olarak 2 düğümün derecesi tek, diğer tüm düğümlerin derecesi çift olmalıdır",
+    "Çizgede hiç çevrim olmamalıdır",
+    "Çizge iki parçalı olmalıdır"
+   ],
+   "answer": 1,
+   "why": "Tüm dereceler çiftse Euler devresi (circuit) vardır; tam 2 düğüm tek dereceliyse o iki düğüm arasında açık Euler izi (trail) vardır.",
+   "ref": "Alıştırma · CSE 221 Çizge Kuramı notları"
+  },
+  {
+   "id": "cse221-p15",
+   "type": "mcq",
+   "group": "alistirma",
+   "topics": [
+    "trees-shortest-paths-flows"
+   ],
+   "lang": "tr",
+   "stem": "n = 16 düğümlü bağlı ağırlıklı bir çizgenin En Küçük Kapsayan Ağacı (MST) tam olarak kaç kenar içerir?",
+   "options": [
+    "16",
+    "15",
+    "14",
+    "Kenar ağırlıklarına göre değişir"
+   ],
+   "answer": 1,
+   "why": "n düğümlü her ağaç (dolayısıyla her kapsayan ağaç) çevrimsiz ve bağlı olduğu için her zaman tam n - 1 = 15 kenara sahiptir.",
+   "ref": "Alıştırma · CSE 221 Ağaçlar ve MST"
+  },
+  {
+   "id": "cse221-p16",
+   "type": "mcq",
+   "group": "alistirma",
+   "topics": [
+    "trees-shortest-paths-flows"
+   ],
+   "lang": "tr",
+   "stem": "Bir akış ağında mevcut f akışının maksimum akış (max-flow) olduğunu kesin kanıtlamak için ne yeterlidir?",
+   "options": [
+    "Kaynak s'den çıkan en az bir kenarın doymuş olması",
+    "Artık çizgede (residual graph) s'den t'ye artırıcı yol bulunmaması (kapasitesi |f|'ye eşit bir s-t kesimi bulunması)",
+    "Ağdaki tüm kenarların sıfırdan büyük akış taşıması",
+    "Ağın iki parçalı olması"
+   ],
+   "answer": 1,
+   "why": "Max-Flow Min-Cut teoremine göre artık çizgede s->t yolu yoksa, s'den erişilebilen S düğümleriyle oluşan (S, V\\S) kesiminin kapasitesi |f|'ye eşittir ve daha büyük akış imkânsızdır.",
+   "ref": "Alıştırma · CSE 221 Akış Ağları"
+  }
+ ]
+}

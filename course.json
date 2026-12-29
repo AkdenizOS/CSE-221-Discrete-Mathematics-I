@@ -1,0 +1,221 @@
+{
+ "$schema": "https://raw.githubusercontent.com/AkdenizOS/.github/main/schemas/course.schema.json",
+ "version": 2,
+ "code": "CSE 221",
+ "slug": "cse-221",
+ "repo": "CSE-221-Discrete-Mathematics-I",
+ "title": "Discrete Mathematics I",
+ "program": "cse",
+ "year": 2,
+ "lead": "Sayma temelleri, mantık ve niceleyiciler, tümevarım, Öklid algoritması, bağıntı-fonksiyonlar, güvercin yuvası, kapsama-dışlama, kale polinomları, üreten fonksiyonlar ve çizge kuramı.",
+ "start": {
+  "title": "İlk dersten başla",
+  "page": "?konu=counting-basics"
+ },
+ "questions": "exams/questions.json",
+ "parts": [
+  {
+   "id": "vize-sayma-mantik-tumevarim",
+   "title": "Vize konuları",
+   "note": "Sayma prensipleri, mantık, tümevarım, tamsayılar, bağıntılar, fonksiyonlar ve güvercin yuvası",
+   "exam": "vize",
+   "items": [
+    {
+     "kind": "lesson",
+     "slug": "counting-basics",
+     "file": "lessons/counting-basics.html",
+     "title": "Sayma temelleri, kombinasyon ve Catalan",
+     "lecture": "Lec 1 · Ch. 1",
+     "min": 22,
+     "desc": "Toplama/çarpma kuralları, tekrarlı permütasyon, yıldız-çubuk, döngü sayma ve Catalan sayıları."
+    },
+    {
+     "kind": "lesson",
+     "slug": "logic-and-quantifiers",
+     "file": "lessons/logic-and-quantifiers.html",
+     "title": "Önermeler mantığı, çıkarım ve niceleyiciler",
+     "lecture": "Lec 2 · Ch. 2",
+     "min": 20,
+     "desc": "Doğruluk tabloları, mantıksal denklik, Modus Ponens/Tollens, niceleyici kuralları ve karşı örnek."
+    },
+    {
+     "kind": "lesson",
+     "slug": "induction-and-integers",
+     "file": "lessons/induction-and-integers.html",
+     "title": "Tümevarım, özyineleme ve Öklid algoritması",
+     "lecture": "Lec 4 · Ch. 4",
+     "min": 22,
+     "desc": "Zayıf/güçlü tümevarım, Frobenius para problemleri, bölünebilirlik ve Genişletilmiş Öklid (EEA)."
+    },
+    {
+     "kind": "lesson",
+     "slug": "relations-functions-pigeonhole",
+     "file": "lessons/relations-functions-pigeonhole.html",
+     "title": "Bağıntılar, fonksiyonlar ve güvercin yuvası",
+     "lecture": "Lec 5 · Ch. 5 & 7",
+     "min": 20,
+     "desc": "Birebir/örten sayımı, kısmi sıralama, Hasse diyagramı, denklik bağıntıları ve güvercin yuvası ilkesi."
+    }
+   ]
+  },
+  {
+   "id": "final-ileri-sayma-ve-cizgeler",
+   "title": "Final konuları",
+   "note": "Kapsama-dışlama, derangement, kale polinomları, üreten fonksiyonlar, özyineleme ve çizge kuramı",
+   "exam": "final",
+   "items": [
+    {
+     "kind": "lesson",
+     "slug": "inclusion-exclusion",
+     "file": "lessons/inclusion-exclusion.html",
+     "title": "Kapsama-dışlama, derangement ve kale polinomları",
+     "lecture": "Lec 8 · Ch. 8",
+     "min": 22,
+     "desc": "PIE formülü, üst sınırlı tamsayı denklemleri, Euler φ(n), derangement ve kale polinomları."
+    },
+    {
+     "kind": "lesson",
+     "slug": "generating-functions",
+     "file": "lessons/generating-functions.html",
+     "title": "Üreten fonksiyonlar ve özyineleme bağıntıları",
+     "lecture": "Lec 9 · Ch. 9 & 10",
+     "min": 24,
+     "desc": "Kısıtlı sayma modellemesi, genişletilmiş binom teoremi ve doğrusal özyinelemelerin kapalı form çözümü."
+    },
+    {
+     "kind": "lesson",
+     "slug": "graph-theory-basics",
+     "file": "lessons/graph-theory-basics.html",
+     "title": "Çizge kuramı temelleri ve topolojik sıralama",
+     "lecture": "Ch. 11",
+     "min": 20,
+     "desc": "Yürüyüş/yol/çevrim, derece toplamı, iki parçalı çizgeler, kromatik sayı, Euler/Hamilton ve DAG sıralaması."
+    },
+    {
+     "kind": "lesson",
+     "slug": "trees-shortest-paths-flows",
+     "file": "lessons/trees-shortest-paths-flows.html",
+     "title": "Ağaçlar, MST, Dijkstra ve akış ağları",
+     "lecture": "Ch. 12 – 13",
+     "min": 22,
+     "desc": "Ağaç özellikleri, Prim/Kruskal MST, Dijkstra en kısa yol tablosu, artık çizge ve Max-Flow Min-Cut."
+    }
+   ]
+  },
+  {
+   "id": "soru-bankasi-ve-cikmislar",
+   "title": "Çıkmış sorular ve alıştırmalar",
+   "note": "Akdeniz Üniversitesi CSE 221 vize/final soruları ve kavram kontrol havuzu",
+   "items": [
+    {
+     "kind": "questions",
+     "title": "Çıkmış Vize Soruları (2020–2024)",
+     "hash": "cikmis-vize",
+     "count": 8
+    },
+    {
+     "kind": "questions",
+     "title": "Çıkmış Final ve Bütünleme Soruları (2020–2023)",
+     "hash": "cikmis-final",
+     "count": 10
+    },
+    {
+     "kind": "questions",
+     "title": "Kavram kontrol alıştırmaları (MCQ)",
+     "hash": "alistirma",
+     "count": 16
+    }
+   ]
+  }
+ ],
+ "resources": [
+  {
+   "group": "Ders Planı ve Özetler",
+   "title": "Resmi Ders Planı (CSE 221 Syllabus)",
+   "file": "resources/cse-221-syllabus.pdf"
+  },
+  {
+   "group": "Ders Planı ve Özetler",
+   "title": "Fall 2023 Ders Programı ve Değerlendirme (Murat Ak)",
+   "file": "resources/archive/old-notes/V1/dm-2023f-syl.pdf"
+  },
+  {
+   "group": "Ders Planı ve Özetler",
+   "title": "Mantık Yasaları, Küme Kuralları ve Çıkarım Tablosu (Laws-Rules)",
+   "file": "resources/notes/Laws-Rules.pdf"
+  },
+  {
+   "group": "Hoca Slaytları (Murat Ak)",
+   "title": "Lecture 1 — Counting",
+   "file": "resources/slides/dm-lec01.pdf"
+  },
+  {
+   "group": "Hoca Slaytları (Murat Ak)",
+   "title": "Lecture 2 — Logic & Quantifiers",
+   "file": "resources/slides/dm-lec02.pdf"
+  },
+  {
+   "group": "Hoca Slaytları (Murat Ak)",
+   "title": "Lecture 4 — Mathematical Induction & Properties of Integers",
+   "file": "resources/slides/dm-lec04.pdf"
+  },
+  {
+   "group": "Hoca Slaytları (Murat Ak)",
+   "title": "Lecture 5 — Relations, Functions & Pigeonhole Principle",
+   "file": "resources/slides/dm-lec05.pdf"
+  },
+  {
+   "group": "Hoca Slaytları (Murat Ak)",
+   "title": "Lecture 8 — Principle of Inclusion and Exclusion",
+   "file": "resources/slides/dm-lec08.pdf"
+  },
+  {
+   "group": "Hoca Slaytları (Murat Ak)",
+   "title": "Lecture 9 — Generating Functions",
+   "file": "resources/slides/dm-lec09.pdf"
+  },
+  {
+   "group": "Ek Ders Notları",
+   "title": "Öğrenci Ders Notu (Discrete Student Note)",
+   "file": "resources/notes/Discrete Student Note.pdf"
+  },
+  {
+   "group": "Ek Ders Notları",
+   "title": "Kale Polinomları Notları (Rook Polynomials)",
+   "file": "resources/notes/Rook_polynomials.pdf"
+  },
+  {
+   "group": "Ek Ders Notları",
+   "title": "Kale Polinomları — Çarpım ve Açılım Formülleri",
+   "file": "resources/notes/Rook_polynomials_2_idk.pdf"
+  },
+  {
+   "group": "Ders Kitapları",
+   "title": "Grimaldi — Discrete and Combinatorial Mathematics (5e)",
+   "file": "resources/books/Discrete_and_Combinatorial_Mathematics_5 (1).pdf"
+  },
+  {
+   "group": "Ders Kitapları",
+   "title": "Grimaldi 5e — Instructor's Solution Manual",
+   "file": "resources/books/Ralph P. Grimaldi - Discrete and Combinatorial Mathematics ,5e (Instructor_s Solution Manual)  -Pearson Addison-Wesley (2004).pdf"
+  }
+ ],
+ "assignments": [
+  {
+   "title": "Proje Örneği — Fibonacci & Catalan Sayıları (Burak Yalçın)",
+   "file": "assignments/projects/DM1_19_FibonacciCatalan_BurakYalcin.pdf"
+  },
+  {
+   "title": "Örnek Makale (PDF)",
+   "file": "assignments/projects/ornek.pdf"
+  },
+  {
+   "title": "Örnek Makale Şablonu (DOCX)",
+   "file": "assignments/projects/örnek makale.docx"
+  },
+  {
+   "title": "Pathwall Proje Dosyası (PDF)",
+   "file": "assignments/projects/pathwall.pdf"
+  }
+ ]
+}

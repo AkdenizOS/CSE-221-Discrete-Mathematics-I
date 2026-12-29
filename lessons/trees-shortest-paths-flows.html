@@ -1,0 +1,164 @@
+<header class="lesson-head">
+  <div class="lesson-head__meta">
+    <span class="chip chip--final">Final</span>
+    <span class="src">Ch. 12 – 13 · <a href="https://github.com/AkdenizOS/CSE-221-Discrete-Mathematics-I/blob/main/resources/cse-221-syllabus.pdf" target="_blank" rel="noopener noreferrer">Resmi Ders Planı (Hafta 12–14) ↗</a></span>
+  </div>
+  <h1>Ağaçlar, En Küçük Kapsayan Ağaç (MST), Dijkstra ve Akış Ağları</h1>
+  <p class="lead">Ağaçların temel özellikleri, Prim ve Kruskal MST algoritmaları, Antalya çıkışlı Dijkstra en kısa yol tablosu, artık çizge ve Max-Flow Min-Cut teoremi.</p>
+</header>
+
+<article class="lesson">
+
+<section class="lsec" id="trees-mst" data-min="5">
+  <h2>Ağaçlar ve En Küçük Kapsayan Ağaç (MST: Prim &amp; Kruskal)</h2>
+  <p>Bir <strong>ağaç (tree)</strong>, bağlı ve çevrimsiz yönsüz çizgedir. $n$ düğümlü bir çizge için şu üç ifadeden <strong>herhangi ikisi</strong> doğruysa üçüncüsü de kendiliğinden doğrudur ve çizge bir ağaçtır: (1) Bağlıdır, (2) Çevrimsizdir, (3) $|E| = n - 1$ kenarı vardır.</p>
+  <div class="box box--rule"><span class="box__label">Kural · İki Açgözlü MST Algoritması</span>
+    <ul>
+      <li><strong>Prim Algoritması (Düğüm büyütme — 2021 Final P4):</strong> Başlangıç düğümünden (örn. Konya) tek bir ağaç büyütür. Her adımda mevcut ağaçtaki bir düğümü <em>dışarıdaki</em> bir düğüme bağlayan en küçük ağırlıklı kenarı ekler ($n-1$ adımda biter).</li>
+      <li><strong>Kruskal Algoritması (Kenar sıralama):</strong> Tüm kenarları ağırlığına göre küçükten büyüğe sıralar; çevrim oluşturmayan her kenarı ekler (ormanları birleştirir) ve $n-1$ kenar seçilince durur.</li>
+    </ul>
+  </div>
+  <div class="quiz" id="cse221-l8-q1">
+    <p class="quiz__q">12 düğümlü ve 3 bağlı bileşenli (connected component) bir <strong>orman</strong> (çevrimsiz çizge) tam olarak kaç kenar içerir?</p>
+    <button class="quiz__opt">$11$<span class="why">$n-1=11$ tek bağlı ağaç içindir; $3$ ayrık bileşen (orman) olduğunda $n - k$ kenar olur!</span></button>
+    <button class="quiz__opt" data-correct>$9$<span class="why">Doğru: $k$ bileşenli bir ormanda toplam kenar sayısı $n - k = 12 - 3 = 9$'dur.</span></button>
+    <button class="quiz__opt">$10$<span class="why">Her bileşen $n_i - 1$ kenar içerir; toplam $\sum (n_i - 1) = 12 - 3 = 9$ olur.</span></button>
+  </div>
+</section>
+
+<section class="lsec" id="dijkstra" data-min="7">
+  <h2>Dijkstra'nın En Kısa Yol Algoritması</h2>
+  <p>Negatif kenar ağırlığı <strong>olmayan</strong> ağırlıklı bir çizgede, seçilen bir kaynak düğümden (örn. Antalya) diğer tüm düğümlere en kısa yolları bulur. Sınavda istenen tablo her satırda kesinleşen (explored) bir şehri seçer ve onun üzerinden komşuların mesafelerini gevşetir (relax):</p>
+  $$d[v] \leftarrow \min\big(d[v],\; d[u] + w(u, v)\big)$$
+  <div class="box box--trap"><span class="box__label">Tuzak · Negatif Kenar ve Sıra Hatası</span>
+    <p>Dijkstra, bir düğüm <em>Explored</em> kümesine alındıktan sonra mesafesinin bir daha küçülmeyeceği varsayımına dayanır; bu yalnızca $w(u,v) \ge 0$ iken geçerlidir. Tabloyu doldururken her satırda <strong>henüz keşfedilmemişler arasındaki en küçük</strong> mesafeyi seçmeyi unutma!</p>
+  </div>
+  <div id="dijkstra-stepper"></div>
+  <div data-exam-ref="2022-fall-fin-p4-p6"></div>
+</section>
+
+<section class="lsec" id="network-flows" data-min="6">
+  <h2>Akış Ağları, Artık Çizge ve Max-Flow Min-Cut</h2>
+  <p>Bir akış ağı (flow network), kapasiteli yönlü kenarlar $c(u,v) \ge 0$, bir kaynak $s$ (source) ve bir kuyu $t$ (sink) içerir. Geçerli bir akış $f$ iki kuralı sağlar: (1) <strong>Kapasite:</strong> $0 \le f(u,v) \le c(u,v)$, (2) <strong>Akış korunumu:</strong> $s, t$ dışındaki her düğüme giren akış çıkan akışa eşittir.</p>
+  <div class="box box--rule"><span class="box__label">Kural · Ford-Fulkerson ve Max-Flow Min-Cut Teoremi</span>
+    <ul>
+      <li><strong>Artık Çizge (Residual Graph $G_f$):</strong> Her $(u,v)$ kenarı için ileri artık kapasite $c(u,v) - f(u,v) &gt; 0$ ise $u \to v$ oku, mevcut akış $f(u,v) &gt; 0$ ise geri itme kapasitesi olarak $v \to u$ oku çizilir.</li>
+      <li><strong>Artırıcı Yol (Augmenting Path):</strong> $G_f$ içinde $s$'den $t$'ye giden herhangi bir yolun darboğaz (en küçük artık kapasite) değeri $\Delta$ kadar akış artırılır (ileri kenarlarda $+\Delta$, geri kenarlarda $-\Delta$).</li>
+      <li><strong>Maksimumluk Kanıtı (Max-Flow Min-Cut):</strong> $G_f$'de $s$'den $t$'ye yol kalmadığında $s$'den ulaşılabilen düğümler kümesi $S$ ve $T = V \setminus S$ bir <strong>minimum kesim (min-cut)</strong> oluşturur ve $|f| = c(S, T) = \sum_{u \in S, v \in T} c(u,v)$ eşitliği akışın maksimum olduğunu kesin kanıtlar!</li>
+    </ul>
+  </div>
+  <div class="box box--intuition"><span class="box__label">Sezgi · Geri Oklar (Backward Edges) Neden Şarttır?</span>
+    <p>Başlangıçta açgözlü bir yol seçip yanlış kenarı doldurmuş olabilirsin. Artık çizgedeki geri oklar ($v \to u$, ağırlık $f(u,v)$), önceki bir akışı "geri alıp" başka bir dala yönlendirmeye izin vererek yerel tıkanıklığı aşar ve kesin global maksimuma ulaşmayı garanti eder.</p>
+  </div>
+  <div class="quiz" id="cse221-l8-q2">
+    <p class="quiz__q">Bir akış ağında $c(A, B) = 9$ kapasiteli kenardan şu an $f(A, B) = 6$ birim akış geçiyor. Artık çizgede (residual graph) $A$ ile $B$ arasında hangi oklar bulunur?</p>
+    <button class="quiz__opt">Yalnızca $A \to B$ yönünde $3$ kapasiteli ok<span class="why">Geri akışı iptal edebilmek için $B \to A$ yönünde mevcut akış kadar geri ok da çizilmelidir.</span></button>
+    <button class="quiz__opt" data-correct>$A \to B$ yönünde $3$ (ileri) ve $B \to A$ yönünde $6$ (geri) okları<span class="why">Doğru: İleri artık kapasite $c - f = 9 - 6 = 3$, geri artık kapasite $f = 6$'dır.</span></button>
+    <button class="quiz__opt">$A \to B$ yönünde $6$ ve $B \to A$ yönünde $3$ okları<span class="why">Değerler ters yazılmış: ileri kalan boşluk $c - f = 3$, geri çekilebilecek akış $f = 6$'dır.</span></button>
+  </div>
+  <div data-exam-ref="2021-fall-fin-p4-p5"></div>
+</section>
+
+</article>
+<script>
+(function(){
+  const cities = [
+    { id: "Ant", name: "Antalya", x: 245, y: 185 },
+    { id: "Bur", name: "Burdur",  x: 195, y: 110 },
+    { id: "Isp", name: "Isparta", x: 285, y: 105 },
+    { id: "Mug", name: "Muğla",   x: 75,  y: 175 },
+    { id: "Den", name: "Denizli", x: 115, y: 90  },
+    { id: "Afy", name: "Afyon",   x: 240, y: 30  }
+  ];
+  const roads = [
+    ["Ant","Bur",12], ["Ant","Isp",13], ["Ant","Mug",31],
+    ["Bur","Isp",5],  ["Bur","Den",15], ["Bur","Afy",17],
+    ["Isp","Afy",16], ["Mug","Den",14], ["Den","Afy",22]
+  ];
+  const pos = Object.fromEntries(cities.map(c => [c.id, c]));
+  const adj = Object.fromEntries(cities.map(c => [c.id, []]));
+  roads.forEach(([u, v, w]) => { adj[u].push([v, w]); adj[v].push([u, w]); });
+
+  // Run genuine Dijkstra in JS
+  const dist = Object.fromEntries(cities.map(c => [c.id, Infinity]));
+  const prev = Object.fromEntries(cities.map(c => [c.id, null]));
+  dist["Ant"] = 0;
+  const explored = [];
+  const exploredSet = new Set();
+  const frames = [];
+  frames.push({
+    explored: [],
+    cur: null,
+    dist: { ...dist },
+    prev: { ...prev },
+    relaxed: [],
+    caption: "<strong>Başlangıç:</strong> <code>Ant = 0</code>, diğer tüm şehirler $\\infty$. Her adımda keşfedilmemiş en yakın şehri seçeceğiz."
+  });
+
+  while (explored.length < cities.length) {
+    let u = null, best = Infinity;
+    for (const c of cities) {
+      if (!exploredSet.has(c.id) && dist[c.id] < best) {
+        best = dist[c.id];
+        u = c.id;
+      }
+    }
+    exploredSet.add(u);
+    explored.push(u);
+    const relaxed = [];
+    for (const [v, w] of adj[u]) {
+      if (!exploredSet.has(v) && dist[u] + w < dist[v]) {
+        dist[v] = dist[u] + w;
+        prev[v] = u;
+        relaxed.push(`${v}→${dist[v]}`);
+      }
+    }
+    frames.push({
+      explored: [...explored],
+      cur: u,
+      dist: { ...dist },
+      prev: { ...prev },
+      relaxed,
+      caption: `<strong>Keşfedildi: <code>${u}</code></strong> ($d = ${dist[u]}$). ${relaxed.length ? `Güncellenen komşular: <code>${relaxed.join(", ")}</code>.` : "Daha kısa yeni yol bulunmadı."}`
+    });
+  }
+
+  const el = document.getElementById("dijkstra-stepper");
+  if (el && window.Lab) {
+    Lab.stepper(el, {
+      title: "Dijkstra En Kısa Yol Algoritması (Antalya Çıkışlı — 2022 Final P4 Tarzı)",
+      frames,
+      render(f, idx, stage) {
+        const expSet = new Set(f.explored);
+        const treeEdges = new Set();
+        Object.entries(f.prev).forEach(([v, u]) => {
+          if (u) { treeEdges.add(`${u}-${v}`); treeEdges.add(`${v}-${u}`); }
+        });
+        const edgeSvg = roads.map(([u, v, w]) => {
+          const p1 = pos[u], p2 = pos[v];
+          const inTree = treeEdges.has(`${u}-${v}`);
+          const col = inTree ? "var(--ok)" : "var(--stone-300)";
+          const sw = inTree ? "3" : "1.8";
+          const mx = (p1.x + p2.x) / 2, my = (p1.y + p2.y) / 2;
+          return `<line x1="${p1.x}" y1="${p1.y}" x2="${p2.x}" y2="${p2.y}" stroke="${col}" stroke-width="${sw}"/><rect x="${mx-10}" y="${my-8}" width="20" height="15" rx="3" fill="var(--paper)"/><text x="${mx}" y="${my+3}" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--fg-subtle)">${w}</text>`;
+        }).join("");
+        const nodeSvg = cities.map(c => {
+          const isCur = f.cur === c.id;
+          const isExp = expSet.has(c.id);
+          const fill = isCur ? "var(--ok-bg)" : isExp ? "var(--info-bg)" : "var(--paper)";
+          const stroke = isCur ? "var(--ok)" : isExp ? "var(--blue-600)" : "var(--border-strong)";
+          const dVal = f.dist[c.id] === Infinity ? "∞" : String(f.dist[c.id]);
+          return `<g><circle cx="${c.x}" cy="${c.y}" r="18" fill="${fill}" stroke="${stroke}" stroke-width="2.2"/><text x="${c.x}" y="${c.y - 1}" text-anchor="middle" font-size="11" font-weight="700" fill="var(--fg)">${c.id}</text><text x="${c.x}" y="${c.y + 11}" text-anchor="middle" font-size="10" fill="var(--blue-700)">${dVal}</text></g>`;
+        }).join("");
+        const ths = cities.map(c => `<th style="padding:5px 8px;text-align:center">${c.id}</th>`).join("");
+        const tds = cities.map(c => {
+          const dVal = f.dist[c.id] === Infinity ? "∞" : String(f.dist[c.id]);
+          const bg = f.cur === c.id ? "var(--ok-bg)" : expSet.has(c.id) ? "var(--stone-050)" : "transparent";
+          return `<td style="padding:5px 8px;text-align:center;background:${bg};font-weight:${f.cur === c.id ? "700" : "400"}">${dVal}</td>`;
+        }).join("");
+        stage.innerHTML = `<svg viewBox="0 0 360 215" width="360" height="215" style="max-width:100%;height:auto;border:1px solid var(--border);border-radius:8px;background:var(--paper)" role="img" aria-label="Dijkstra şehir haritası">${edgeSvg}${nodeSvg}</svg><div class="table-wrap" style="margin-top:8px"><table style="width:100%;border-collapse:collapse;background:var(--paper)"><thead><tr><th style="padding:5px 8px;text-align:left">Keşfedilen</th>${ths}</tr></thead><tbody><tr><td style="padding:5px 8px;font-weight:700">${f.cur || "—"}</td>${tds}</tr></tbody></table></div>`;
+      }
+    });
+  }
+})();
+</script>

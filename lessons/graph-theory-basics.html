@@ -1,0 +1,143 @@
+<header class="lesson-head">
+  <div class="lesson-head__meta">
+    <span class="chip chip--final">Final</span>
+    <span class="src">Ch. 11 · <a href="https://github.com/AkdenizOS/CSE-221-Discrete-Mathematics-I/blob/main/resources/code/graph-theory/notes1.md" target="_blank" rel="noopener noreferrer">Çizge notları (notes1.md) ↗</a> · <a href="https://github.com/AkdenizOS/CSE-221-Discrete-Mathematics-I/blob/main/resources/code/graph-theory/notes2.md" target="_blank" rel="noopener noreferrer">Topolojik Sıralama (notes2.md) ↗</a></span>
+  </div>
+  <h1>Çizge Kuramı Temelleri: Yürüyüşler, İki Parçalı Çizgeler ve Topolojik Sıralama</h1>
+  <p class="lead">Derece toplamı teoremi, yürüyüş/iz/yol/devre/çevrim farkları, iki parçalı çizgeler, kromatik sayı, düzlemsellik, Euler/Hamilton ve DAG topolojik sıralama sayımı.</p>
+</header>
+
+<article class="lesson">
+
+<section class="lsec" id="walks-degrees" data-min="5">
+  <h2>Derece Toplamı ve Yürüyüş / İz / Yol / Çevrim Ayrımı</h2>
+  <p>Bir çizge $G = (V, E)$, düğümler (vertices, $|V|=v$) ve kenarlar (edges, $|E|=e$) kümesinden oluşur. Her kenar iki uç düğümün derecesine $1$ eklediğinden <strong>El Sıkışma Lemması (Handshaking Lemma)</strong> her yönsüz çizgede geçerlidir:</p>
+  $$\sum_{v \in V} \deg(v) = 2|E| \implies \text{Tek dereceli düğümlerin sayısı her zaman çifttir!}$$
+  <div class="table-wrap"><table>
+    <thead><tr><th>Kavram (İngilizce)</th><th>Kenar Tekrarı</th><th>Düğüm Tekrarı</th><th>Kapalı mı ($v_0 = v_k$)?</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Yürüyüş (Walk)</strong></td><td>Serbest</td><td>Serbest</td><td>İsteğe bağlı</td></tr>
+      <tr><td><strong>İz (Trail)</strong></td><td>Yasak</td><td>Serbest</td><td>Hayır (açık)</td></tr>
+      <tr><td><strong>Yol (Path)</strong></td><td>Yasak</td><td>Yasak</td><td>Hayır (açık)</td></tr>
+      <tr><td><strong>Devre (Circuit)</strong></td><td>Yasak</td><td>Serbest (ara düğümler)</td><td>Evet ($e \ge 1$)</td></tr>
+      <tr><td><strong>Çevrim (Cycle)</strong></td><td>Yasak</td><td>Yalnızca $v_0 = v_k$</td><td>Evet ($e \ge 3$ basit çizgede)</td></tr>
+    </tbody>
+  </table></div>
+  <div class="box box--trap"><span class="box__label">Tuzak · 2022 Final P1: "Hepsini İşaretle!"</span>
+    <p>Her <strong>Path</strong> aynı zamanda bir <strong>Trail</strong> ve bir <strong>Walk</strong>'tur! Her <strong>Cycle</strong> aynı zamanda bir <strong>Circuit</strong> ve kapalı bir <strong>Walk</strong>'tur! Sınav tablosunda "uygun olan TÜM tanımları işaretle" dendiğinde yalnızca en dar kavramı işaretleyip üst kavramları boş bırakma.</p>
+  </div>
+  <div data-exam-ref="2022-fall-fin-p5b"></div>
+</section>
+
+<section class="lsec" id="bipartite-planar" data-min="5">
+  <h2>İki Parçalı Çizgeler, Kromatik Sayı ve Düzlemsellik</h2>
+  <div class="box box--rule"><span class="box__label">Kural · Finalin 3 Klasik Teoremi</span>
+    <ul>
+      <li><strong>İki Parçalı (Bipartite) Karakterizasyonu:</strong> Bir çizgenin düğümleri tüm kenarlar iki küme arasında kalacak şekilde $V_1, V_2$ (Kırmızı/Mavi) diye ayrılabilir $\iff$ çizgede <strong>tek uzunluklu çevrim (odd cycle) yoktur</strong>.</li>
+      <li><strong>Kromatik Sayı ($\chi(G)$):</strong> Komşu düğümler farklı renkte olacak biçimde gereken en az renk sayısı: $\chi(K_n) = n$, $\chi(K_{m,n}) = 2$, tek çevrim $\chi(C_{2k+1}) = 3$, çift çevrim $\chi(C_{2k}) = 2$.</li>
+      <li><strong>Düzlemsellik (Planarity — Euler Formülü $v - e + r = 2$):</strong> Bağlı basit düzlemsel çizgede ($v \ge 3$):
+        $$e \le 3v - 6 \quad (\text{genel}), \qquad e \le 2v - 4 \quad (\text{üçgensiz / iki parçalı ise})$$
+        $K_5$ ($v=5, e=10 &gt; 9$) ve $K_{3,3}$ ($v=6, e=9 &gt; 8$) düzlemsel değildir (Kuratowski Teoremi).</li>
+    </ul>
+  </div>
+  <div class="quiz" id="cse221-l7-q1">
+    <p class="quiz__q">$v = 7$ düğümlü, üçgen içermeyen (triangle-free) basit bir düzlemsel çizgenin en fazla kaç kenarı olabilir?</p>
+    <button class="quiz__opt">$15$<span class="why">$3v - 6 = 15$ üçgen içeren çizgeler içindir; üçgensiz çizgede her yüz en az $4$ kenarla çevrilidir!</span></button>
+    <button class="quiz__opt" data-correct>$10$<span class="why">Doğru: Üçgensiz düzlemsel çizgede $e \le 2v - 4 = 2(7) - 4 = 10$.</span></button>
+    <button class="quiz__opt">$12$<span class="why">$2(7) - 4 = 10$'dur; $12$ kenar düzlemselliği bozar.</span></button>
+  </div>
+  <div data-exam-ref="2020-fall-resit-p4"></div>
+</section>
+
+<section class="lsec" id="euler-topo" data-min="6">
+  <h2>Euler, Hamilton ve DAG Topolojik Sıralama</h2>
+  <p><strong>Euler (tüm kenarları tam 1 kez geç):</strong> Bağlı çizgede tüm dereceler çiftse <em>Euler devresi (circuit)</em>; tam $2$ düğümün derecesi tekse bu iki düğüm arasında açık <em>Euler izi (trail)</em> vardır; tek dereceli düğüm sayısı $2$'den fazlaysa ikisi de <strong>imkânsızdır</strong>. <strong>Hamilton (tüm düğümleri tam 1 kez geç):</strong> Derece koşulu kadar basit bir gerek-yeter formül yoktur, ancak her düğümden en az 1 giriş/çıkış gerekir.</p>
+  <p><strong>Yönlü Çevrimsiz Çizge (DAG — Directed Acyclic Graph):</strong> Her ok soldan sağa (doğuya) bakacak şekilde düğümlerin sıralanmasına <strong>topolojik sıralama (topological order)</strong> denir. Bir yönlü çizgenin topolojik sıralaması vardır $\iff$ çizgede yönlü çevrim yoktur. <strong>Kahn Algoritması</strong> her adımda giriş derecesi ($\text{in-degree}$) $0$ olan bir düğümü seçip sıraya ekler ve ondan çıkan okları siler.</p>
+  <div id="topo-stepper"></div>
+  <div class="quiz" id="cse221-l7-q2">
+    <p class="quiz__q">6 düğümlü bir DAG'da başlangıçta yalnızca $A$ ve $B$ düğümlerinin giriş derecesi $0$'dır; $A \to C$, $B \to C$ ve $C \to D$ kenarları vardır ($A,B,C,D$ için). Bu 4 düğümün kaç farklı topolojik sıralaması vardır?</p>
+    <button class="quiz__opt">$1$<span class="why">$A$ ve $B$ birbirinden bağımsız olduğundan $A, B$ veya $B, A$ sırasında gelebilir.</span></button>
+    <button class="quiz__opt" data-correct>$2$<span class="why">Doğru: İlk iki sırada $A$ ve $B$ serbest ($2! = 2$ yol: $A-B-C-D$ ve $B-A-C-D$); $C$ ikisinden de sonra, $D$ ise $C$'den sonra gelmek zorundadır.</span></button>
+    <button class="quiz__opt">$4$<span class="why">$C$ düğümü $A$ ve $B$ bitmeden, $D$ de $C$ bitmeden seçilemez.</span></button>
+  </div>
+</section>
+
+</article>
+<script>
+(function(){
+  const nodes = [
+    { id: "A", x: 55, y: 55 },
+    { id: "B", x: 55, y: 155 },
+    { id: "C", x: 165, y: 55 },
+    { id: "D", x: 165, y: 155 },
+    { id: "E", x: 275, y: 105 },
+    { id: "F", x: 375, y: 105 }
+  ];
+  const edges = [
+    ["A","C"],["A","D"],["B","D"],["C","E"],["D","E"],["E","F"]
+  ];
+  const pos = Object.fromEntries(nodes.map(n => [n.id, n]));
+  // Run Kahn's algorithm deterministically (lexicographical tie-breaking)
+  const indeg = Object.fromEntries(nodes.map(n => [n.id, 0]));
+  edges.forEach(([, v]) => { indeg[v]++; });
+  const done = [];
+  const frames = [];
+  frames.push({
+    done: [],
+    indeg: { ...indeg },
+    pick: null,
+    caption: "<strong>Başlangıç:</strong> Giriş derecesi $0$ olan düğümler: <code>A</code> ve <code>B</code>. Çevrim olmadığı için topolojik sıralama mümkün!"
+  });
+  const rem = new Set(nodes.map(n => n.id));
+  while (rem.size > 0) {
+    const avail = [...rem].filter(u => indeg[u] === 0).sort();
+    const u = avail[0];
+    rem.delete(u);
+    done.push(u);
+    const relaxed = [];
+    edges.forEach(([a, b]) => {
+      if (a === u) { indeg[b]--; relaxed.push(b); }
+    });
+    const nextAvail = [...rem].filter(v => indeg[v] === 0).sort();
+    frames.push({
+      done: [...done],
+      indeg: { ...indeg },
+      pick: u,
+      caption: `<strong>Seçilen: <code>${u}</code></strong> (in-deg $= 0$, mevcut adaylar: ${avail.join(", ")}). ${relaxed.length ? `<code>${relaxed.join(", ")}</code> giriş derecesi $1$ azaltıldı.` : "Çıkan kenar yok."} ${nextAvail.length ? `Yeni adaylar: <code>${nextAvail.join(", ")}</code>.` : "<strong>Sıralama tamamlandı!</strong>"}`
+    });
+  }
+
+  const el = document.getElementById("topo-stepper");
+  if (el && window.Lab) {
+    Lab.stepper(el, {
+      title: "Kahn Algoritması ile Topolojik Sıralama (DAG)",
+      frames,
+      render(f, idx, stage) {
+        const doneSet = new Set(f.done);
+        const edgeSvg = edges.map(([u, v]) => {
+          const p1 = pos[u], p2 = pos[v];
+          const dx = p2.x - p1.x, dy = p2.y - p1.y;
+          const len = Math.hypot(dx, dy);
+          const x1 = p1.x + (dx / len) * 20, y1 = p1.y + (dy / len) * 20;
+          const x2 = p2.x - (dx / len) * 22, y2 = p2.y - (dy / len) * 22;
+          const active = !doneSet.has(u);
+          const col = active ? "var(--fg-subtle)" : "var(--stone-300)";
+          const dash = active ? "" : ' stroke-dasharray="4 3"';
+          return `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${col}" stroke-width="2"${dash} marker-end="url(#topo-arr)"/>`;
+        }).join("");
+        const nodeSvg = nodes.map(n => {
+          const isPick = f.pick === n.id;
+          const isDone = doneSet.has(n.id);
+          const ready = !isDone && f.indeg[n.id] === 0;
+          const fill = isPick ? "var(--ok-bg)" : isDone ? "var(--stone-100)" : ready ? "var(--info-bg)" : "var(--paper)";
+          const stroke = isPick ? "var(--ok)" : ready ? "var(--blue-600)" : "var(--border-strong)";
+          const sub = isDone ? "✓" : `in:${f.indeg[n.id]}`;
+          return `<g><circle cx="${n.x}" cy="${n.y}" r="19" fill="${fill}" stroke="${stroke}" stroke-width="2.2"/><text x="${n.x}" y="${n.y + 4}" text-anchor="middle" font-size="13" font-weight="700" fill="var(--fg)">${n.id}</text><text x="${n.x}" y="${n.y + 33}" text-anchor="middle" font-size="11" fill="var(--fg-subtle)">${sub}</text></g>`;
+        }).join("");
+        const orderStr = f.done.length ? f.done.join(" → ") : "(henüz boş)";
+        stage.innerHTML = `<svg viewBox="0 0 430 205" width="430" height="205" style="max-width:100%;height:auto;border:1px solid var(--border);border-radius:8px;background:var(--paper)" role="img" aria-label="DAG topolojik sıralama grafiği"><defs><marker id="topo-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="var(--fg-subtle)"/></marker></defs>${edgeSvg}${nodeSvg}</svg><div style="margin-top:8px;font-size:.9rem;padding:6px 10px;border-radius:6px;background:var(--stone-050);border:1px solid var(--border)"><strong>Topolojik Sıra:</strong> <code>${orderStr}</code></div>`;
+      }
+    });
+  }
+})();
+</script>

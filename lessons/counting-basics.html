@@ -1,0 +1,141 @@
+<header class="lesson-head">
+  <div class="lesson-head__meta">
+    <span class="chip chip--vize">Vize</span>
+    <span class="src">Lec 1 · Ch. 1 · <a href="https://github.com/AkdenizOS/CSE-221-Discrete-Mathematics-I/blob/main/resources/slides/dm-lec01.pdf" target="_blank" rel="noopener noreferrer">Hoca slaytı (dm-lec01.pdf) ↗</a></span>
+  </div>
+  <h1>Sayma Temelleri, Permütasyon, Kombinasyon ve Catalan Sayıları</h1>
+  <p class="lead">Toplama ve çarpma kuralları, özdeş nesnelerin permütasyonu, yıldız-çubuk (tekrarlı kombinasyon), iç içe döngü sayımı ve Catalan sayıları.</p>
+</header>
+
+<article class="lesson">
+
+<section class="lsec" id="sum-product" data-min="4">
+  <h2>Toplama ve Çarpma Kuralları (Rule of Sum &amp; Product)</h2>
+  <p>Sayma problemlerinin neredeyse tamamı iki temel karara dayanır: seçenekler <strong>birbirinden ayrık alternatifler</strong> mi (<em>veya</em>), yoksa <strong>ardışık aşamalar</strong> mı (<em>ve</em>)?</p>
+  <div class="box box--rule"><span class="box__label">Kural · İki Temel İlke</span>
+    <ul>
+      <li><strong>Toplama Kuralı (Rule of Sum):</strong> İlk iş $m$ yolla, ikinci iş $n$ yolla yapılabiliyorsa ve ikisi <em>aynı anda yapılamıyorsa</em>, ikisinden birini yapmanın $m + n$ yolu vardır.</li>
+      <li><strong>Çarpma Kuralı (Rule of Product):</strong> Bir süreç iki aşamaya ayrılıyor; ilk aşamanın $m$ sonucu ve her biri için ikinci aşamanın $n$ sonucu varsa toplam $m \cdot n$ yol vardır.</li>
+    </ul>
+  </div>
+  <div class="box box--example"><span class="box__label">Örnek · Lec 1 Slaytı</span>
+    <p>Bir e-ticaret sitesinin ana menüsünde Giyim altında 3, Elektronik altında 3, Kitap altında 3 kategori varsa kullanıcı birincil kategoriyi $3 + 3 + 3 = 9$ farklı yolla seçer (Toplama). 2 harf ve ardından 4 rakamdan oluşan bir plaka (tekrara izin varsa) $26^2 \cdot 10^4$ farklı yolla oluşturulur (Çarpma).</p>
+  </div>
+</section>
+
+<section class="lsec" id="permutations-combinations" data-min="5">
+  <h2>Permütasyon, Özdeş Nesneler ve Kombinasyon</h2>
+  <p><strong>Sıra önemliyse permütasyon</strong>, <strong>sıra önemsizse kombinasyon</strong> kullanılır. $n$ farklı nesneden $r$ tanesini sıralamak $P(n,r) = \frac{n!}{(n-r)!}$, seçmek ise $\binom{n}{r} = \frac{n!}{r!(n-r)!}$ yolla yapılır.</p>
+  <div class="box box--rule"><span class="box__label">Kural · Özdeş Nesnelerin Permütasyonu (Multinomial)</span>
+    <p>$n$ nesnenin $n_1$ tanesi 1. türden, $n_2$ tanesi 2. türden, $\dots$, $n_k$ tanesi $k$. türden özdeş ise ($n_1+\dots+n_k=n$), farklı doğrusal dizilim sayısı:</p>
+    $$\frac{n!}{n_1!\,n_2!\,\cdots\,n_k!}$$
+  </div>
+  <div class="box box--trap"><span class="box__label">Tuzak · 3B Simetri (DNA İpliği Ters Çevirme)</span>
+    <p>Akdeniz CSE 221 vizelerinin klasik sorusunda 3A, 3C, 3G, 3T içeren bir DNA ipliği uzayda ters çevrilebilir (<code>GCTGACGTACTA</code> ile tersi aynıdır). Doğrusal dizilim sayısı $M = \frac{12!}{(3!)^4}$ olsa da ters çevirmeyle her <strong>palindrom olmayan</strong> dizilim 2 kez sayılır! Önce palindrom sayısını ($P$) kontrol et; hepsi 3'er tane (tek sayı) olduğundan palindrom olamaz ($P=0$), dolayısıyla cevap $\frac{M}{2}$ olur. Çift sayılarda (örn. 4A, 4C, 4G, 4T) palindromlar ($P = \frac{8!}{(2!)^4}$) 1 kez sayıldığı için formül $\frac{M + P}{2}$ olur!</p>
+  </div>
+  <div class="quiz" id="cse221-l1-q1">
+    <p class="quiz__q"><code>MASSASAUGA</code> (10 harf: 4 A, 3 S, 1 M, 1 U, 1 G) kelimesinin harfleriyle kaç farklı 10 harfli dizilim yazılabilir?</p>
+    <button class="quiz__opt">$10!$<span class="why">Özdeş olan 4 A ve 3 S harflerinin kendi aralarındaki yer değiştirmeleri farklı kelime üretmez.</span></button>
+    <button class="quiz__opt" data-correct>$\dfrac{10!}{4!\,3!}$<span class="why">Doğru: Toplam $10!$ dizilimi, özdeş A'ların ($4!$) ve S'lerin ($3!$) tekrar sayısına böleriz.</span></button>
+    <button class="quiz__opt">$\binom{10}{4}\binom{10}{3}$<span class="why">A'lar yerleştirildikten sonra S'ler için yalnızca $6$ boş yer kalır; ayrıca kalan M, U, G harfleri de $3!$ şekilde sıralanır.</span></button>
+  </div>
+</section>
+
+<section class="lsec" id="stars-and-bars" data-min="6">
+  <h2>Tekrarlı Kombinasyon (Stars and Bars) ve İç İçe Döngü Sayımı</h2>
+  <p>Birçok sınav sorusu görünüşte farklıdır ama özünde aynı denkleme indirgenir:</p>
+  $$x_1 + x_2 + \dots + x_n = r, \qquad x_i \ge 0$$
+  <div class="box box--intuition"><span class="box__label">Sezgi · Yıldızlar ve Çubuklar</span>
+    <p>Toplam $r$ adet özdeş yıldızı ($\star$) $n$ kutuya paylaştırmak, $r$ yıldızın arasına $n - 1$ adet ayraç çubuğu ($|$) koymakla birebir eşleşir. Toplam $r + n - 1$ konumdan $r$ tanesini yıldız (veya $n-1$ tanesini çubuk) seçeriz: $\binom{n + r - 1}{r} = \binom{n + r - 1}{n - 1}$.</p>
+  </div>
+  <p><strong>Alt sınır varsa ($x_i \ge a_i$):</strong> $y_i = x_i - a_i \ge 0$ dönüşümü yap; sağ taraf $r - \sum a_i$ olur. <strong>İç içe döngü sayımında</strong> ise <code>for(b = a + d; ...)</code> şeklindeki aralık kısıtları değişken kaydırmasıyla doğrudan kombinasyona dönüşür.</p>
+  <div id="loop-stepper"></div>
+  <div data-exam-ref="2023-fall-mt-p2"></div>
+</section>
+
+<section class="lsec" id="catalan" data-min="5">
+  <h2>Catalan Sayıları ve Önek (Ballot) Kısıtı</h2>
+  <p>Izgara üzerinde $(0,0)$ noktasından $(n,n)$ noktasına yalnızca sağa ($R$) ve yukarı ($U$) giderek, <strong>$y = x$ köşegenini hiç aşmadan</strong> kaç yol çizilebilir? Aynı sayı şu problemlere de eşittir:</p>
+  <ul>
+    <li>$n$ çift dengeli parantez dizilimi (<code>(())()</code> gibi)</li>
+    <li>Hiçbir önekte (prefix) $A$ sayısı $T$ sayısını geçmeyen $n$ adet $A$ ve $n$ adet $T$ dizilimi (2022 Güz Vize P1c!)</li>
+    <li>$n$ düğümlü farklı ikili ağaç (binary tree) sayısı</li>
+  </ul>
+  <div class="box box--rule"><span class="box__label">Kural · Catalan Formülü (Grimaldi 1.5)</span>
+    $$C_n = \frac{1}{n+1}\binom{2n}{n} = \binom{2n}{n} - \binom{2n}{n-1}$$
+    <p>İlk değerler: $C_0 = 1,\; C_1 = 1,\; C_2 = 2,\; C_3 = 5,\; C_4 = 14,\; C_5 = 42$.</p>
+  </div>
+  <div class="box box--intuition"><span class="box__label">Sezgi · Yansıma İlkesi (Reflection Principle)</span>
+    <p>Tüm $R/U$ yollarının sayısı $\binom{2n}{n}$'dir. $y=x$ çizgisini ilk kez aşan (yani $y=x+1$ doğrusuna değen) her kötü yolun ilk temasından sonraki adımları $R \leftrightarrow U$ yansıtıldığında $(n-1, n+1)$ noktasına giden tüm yollarla birebir eşleşir; bunların sayısı $\binom{2n}{n-1}$'dir.</p>
+  </div>
+  <div class="quiz" id="cse221-l1-q2">
+    <p class="quiz__q">6 adet <code>(</code> ve 6 adet <code>)</code> parantezi kullanılarak yazılabilecek geçerli (dengeli) parantez dizilerinin sayısı kaçtır?</p>
+    <button class="quiz__opt">$C_3 = 5$<span class="why">$n$, parantez <em>çiftlerinin</em> sayısıdır. 6 açma ve 6 kapama olduğu için $n=6$'dır.</span></button>
+    <button class="quiz__opt" data-correct>$C_6 = \dfrac{1}{7}\binom{12}{6} = 132$<span class="why">Doğru: $\binom{12}{6}=924$, $924/7 = 132$.</span></button>
+    <button class="quiz__opt">$\binom{12}{6} = 924$<span class="why">Bu sayı <code>))((...</code> gibi dengesiz dizilimleri de içerir; $n+1=7$'ye bölünmelidir.</span></button>
+  </div>
+  <div data-exam-ref="2024-fall-mt-p2a"></div>
+</section>
+
+</article>
+<script>
+(function(){
+  const n = 7, gap = 2;
+  const tuples = [];
+  for (let a = 0; a < n; a++) {
+    for (let b = a + gap; b < n; b++) {
+      for (let c = b + gap; c < n; c++) {
+        tuples.push([a, b, c]);
+      }
+    }
+  }
+  const shiftedMax = (n - 1) - 2 * (gap - 1);
+  const frames = [
+    {
+      step: 0,
+      caption: `<strong>Problem:</strong> <code>for(a=0; a&lt;${n}; a++) for(b=a+${gap}; b&lt;${n}; b++) for(c=b+${gap}; c&lt;${n}; c++)</code> kaç kez çalışır? Toplam <strong>${tuples.length}</strong> geçerli üçlü var.`
+    },
+    ...tuples.slice(0, 5).map((t, idx) => ({
+      step: idx + 1,
+      orig: t,
+      shifted: [t[0], t[1] - (gap - 1), t[2] - 2 * (gap - 1)],
+      caption: `<strong>Eşleştirme ${idx + 1}:</strong> Orijinal $(a,b,c)=(${t.join(",")})$ $\\longleftrightarrow$ kaydırılmış $(a',b',c')=(${t[0]}, ${t[1]-1}, ${t[2]-2}) \\subset \\{0,\\dots,${shiftedMax}\\}$.`
+    })),
+    {
+      step: 6,
+      final: true,
+      caption: `<strong>Sonuç:</strong> $b' = b - 1$ ve $c' = c - 2$ dönüşümüyle $0 \\le a' &lt; b' &lt; c' \\le ${shiftedMax}$ koşulu $\\{0,\\dots,${shiftedMax}\\}$ (${shiftedMax + 1} eleman) içinden 3 eleman seçimiyle birebir eşleşir: $\\binom{${shiftedMax + 1}}{3} = ${tuples.length}$.`
+    }
+  ];
+
+  const el = document.getElementById("loop-stepper");
+  if (el && window.Lab) {
+    Lab.stepper(el, {
+      title: "İç içe for-döngüsü → Kombinasyon birebir eşlemesi (n=7, aralık +2)",
+      frames,
+      render(f, idx, stage) {
+        const valsOrig = Array.from({ length: n }, (_, i) => String(i));
+        const valsShift = Array.from({ length: shiftedMax + 1 }, (_, i) => String(i));
+        if (f.step === 0) {
+          stage.innerHTML =
+            `<div style="margin-bottom:8px;font-size:.9rem;color:var(--fg-subtle)">Orijinal aralık $\\{0,\\dots,6\\}$ (ardışık değişkenler arasında en az 2 fark)</div>` +
+            Lab.arrayView(valsOrig, { hideIndex: true }) +
+            `<div style="margin-top:8px;font-size:.88rem;color:var(--fg-subtle)">Her $(a,b,c)$ üçlüsünde $b \\ge a+2$, $c \\ge b+2$. Sonraki adımda kaydırmayı izle.</div>`;
+        } else if (f.orig) {
+          const m1 = {}, m2 = {};
+          f.orig.forEach(v => { m1[v] = "accent"; });
+          f.shifted.forEach(v => { m2[v] = "ok"; });
+          stage.innerHTML =
+            `<div style="margin-bottom:6px;font-size:.88rem;color:var(--fg-subtle)">Orijinal $(a,b,c) = (${f.orig.join(", ")})$</div>` +
+            Lab.arrayView(valsOrig, { hideIndex: true, marks: m1, pointers: { a: f.orig[0], b: f.orig[1], c: f.orig[2] } }) +
+            `<div style="margin:10px 0 6px;font-size:.88rem;color:var(--fg-subtle)">Kaydırılmış $(a', b', c') = (a,\\, b-1,\\, c-2) = (${f.shifted.join(", ")})$</div>` +
+            Lab.arrayView(valsShift, { hideIndex: true, marks: m2, pointers: { "a'": f.shifted[0], "b'": f.shifted[1], "c'": f.shifted[2] } });
+        } else {
+          const rows = tuples.map(t => `(${t.join(",")}) → (${t[0]},${t[1]-1},${t[2]-2})`).join(" · ");
+          stage.innerHTML = `<div style="padding:12px;border:1px solid var(--border);border-radius:8px;background:var(--paper);font-size:.88rem;line-height:1.7"><strong>Tüm ${tuples.length} birebir eşleşme:</strong><br>${rows}</div>`;
+        }
+      }
+    });
+  }
+})();
+</script>
